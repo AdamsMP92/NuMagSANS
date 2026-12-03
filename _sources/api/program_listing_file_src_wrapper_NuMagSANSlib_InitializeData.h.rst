@@ -69,9 +69,8 @@ Program Listing for File NuMagSANSlib_InitializeData.h
    }
    
    inline void InitializeData(InputFileData* InputData, NucDataProperties* NucDataProp, MagDataProperties* MagDataProp,
-                              XraySLDDataProperties* XrayDataProp,
-                              StructDataProperties* StructDataProp, RotDataProperties* RotDataProp, NuMagSANSData* Data,
-                              int Data_File_Index) {
+                              XraySLDDataProperties* XrayDataProp, StructDataProperties* StructDataProp,
+                              RotDataProperties* RotDataProp, NuMagSANSData* Data, int Data_File_Index) {
    
        InitializeDataMulti(InputData, NucDataProp, MagDataProp, StructDataProp, RotDataProp, &Data->NucData,
                            &Data->NucData_gpu, &Data->MagData, &Data->MagData_gpu, &Data->StructData,

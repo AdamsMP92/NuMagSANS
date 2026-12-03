@@ -25,8 +25,8 @@ Program Listing for File AtomisticSAXS_StructRotKernel.h
    //   X-ray scattering from an assembly with explicit object positions and
    //   object-wise local orientations.
    
-   __global__ void Atomistic_SAXS_Kernel_StructRot(XraySLDData XrayData, StructureData StructData,
-                                                   RotationData RotData, SAXSData SaxsData) {
+   __global__ void Atomistic_SAXS_Kernel_StructRot(XraySLDData XrayData, StructureData StructData, RotationData RotData,
+                                                   SAXSData SaxsData) {
    
        // Input information:
        // N     : number of X-ray points

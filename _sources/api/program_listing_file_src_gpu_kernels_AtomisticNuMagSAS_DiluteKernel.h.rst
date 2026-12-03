@@ -24,8 +24,8 @@ Program Listing for File AtomisticNuMagSAS_DiluteKernel.h
    //   Single-object or dilute-ensemble joint SANS and SAXS without
    //   explicit object centers and without object-wise rotations.
    
-   __global__ void Atomistic_NuMagSAS_Kernel_dilute(NuclearData NucData, MagnetizationData MagData,
-                                                    XraySLDData XrayData, ScatteringData SANSData, SAXSData SaxsData) {
+   __global__ void Atomistic_NuMagSAS_Kernel_dilute(NuclearData NucData, MagnetizationData MagData, XraySLDData XrayData,
+                                                    ScatteringData SANSData, SAXSData SaxsData) {
    
        // Input information:
        // N     : number of atoms

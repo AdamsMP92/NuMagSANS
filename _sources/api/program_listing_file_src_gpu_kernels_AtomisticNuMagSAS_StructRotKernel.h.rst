@@ -26,8 +26,7 @@ Program Listing for File AtomisticNuMagSAS_StructRotKernel.h
    
    __global__ void Atomistic_NuMagSAS_Kernel_StructRot(NuclearData NucData, MagnetizationData MagData,
                                                        XraySLDData XrayData, StructureData StructData,
-                                                       RotationData RotData, ScatteringData SANSData,
-                                                       SAXSData SaxsData) {
+                                                       RotationData RotData, ScatteringData SANSData, SAXSData SaxsData) {
    
        // Input information:
        // N     : number of atoms

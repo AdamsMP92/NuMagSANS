@@ -370,8 +370,7 @@ Program Listing for File NuMagSANSlib_gpuKernel.h
    
        if (i < N_q) {
            for (int j = 0; j < N_theta - 1; j++) {
-               SaxsData.I_SAXS_1D[i] +=
-                   SaxsData.I_SAXS_2D[j + i * N_theta] + SaxsData.I_SAXS_2D[j + i * N_theta + 1];
+               SaxsData.I_SAXS_1D[i] += SaxsData.I_SAXS_2D[j + i * N_theta] + SaxsData.I_SAXS_2D[j + i * N_theta + 1];
            }
    
            SaxsData.I_SAXS_1D[i] = SaxsData.I_SAXS_1D[i] / (4.0 * M_PI) * dtheta;
