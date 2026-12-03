@@ -53,8 +53,19 @@ if(BUILD_TESTING)
         COMMAND "${Python3_EXECUTABLE}" -B "${NUMAGSANS_CPU_TEST_SCRIPT}" analytic "$<TARGET_FILE:NuMagSANS_CPU>"
     )
     add_test(
+        NAME cpu-nuclear-sans-analytic
+        COMMAND "${Python3_EXECUTABLE}" -B "${NUMAGSANS_CPU_TEST_SCRIPT}" nuclear "$<TARGET_FILE:NuMagSANS_CPU>"
+    )
+    add_test(
+        NAME cpu-magnetic-sans-analytic
+        COMMAND "${Python3_EXECUTABLE}" -B "${NUMAGSANS_CPU_TEST_SCRIPT}" magnetic "$<TARGET_FILE:NuMagSANS_CPU>"
+    )
+    add_test(
         NAME cpu-sans-saxs-combined
         COMMAND "${Python3_EXECUTABLE}" -B "${NUMAGSANS_CPU_TEST_SCRIPT}" combined "$<TARGET_FILE:NuMagSANS_CPU>"
     )
-    set_tests_properties(cpu-saxs-analytic cpu-sans-saxs-combined PROPERTIES TIMEOUT 30)
+    set_tests_properties(
+        cpu-saxs-analytic cpu-nuclear-sans-analytic cpu-magnetic-sans-analytic cpu-sans-saxs-combined
+        PROPERTIES TIMEOUT 30
+    )
 endif()
