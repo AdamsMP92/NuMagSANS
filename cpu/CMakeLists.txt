@@ -3,6 +3,7 @@ project(NuMagSANS_CPU LANGUAGES CXX)
 
 option(NUMAGSANS_ENABLE_HDF5 "Enable optional HDF5 output backend" OFF)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+include(CTest)
 
 get_filename_component(NUMAGSANS_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src" REALPATH)
 set(NUMAGSANS_GENERATED_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
@@ -43,4 +44,17 @@ if(NUMAGSANS_ENABLE_HDF5)
     target_include_directories(NuMagSANS_CPU PRIVATE ${HDF5_INCLUDE_DIRS})
     target_link_libraries(NuMagSANS_CPU PRIVATE ${HDF5_LIBRARIES})
     target_compile_definitions(NuMagSANS_CPU PRIVATE NUMAGSANS_ENABLE_HDF5)
+endif()
+
+if(BUILD_TESTING)
+    set(NUMAGSANS_CPU_TEST_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/tests/check_scattering.py")
+    add_test(
+        NAME cpu-saxs-analytic
+        COMMAND "${Python3_EXECUTABLE}" -B "${NUMAGSANS_CPU_TEST_SCRIPT}" analytic "$<TARGET_FILE:NuMagSANS_CPU>"
+    )
+    add_test(
+        NAME cpu-sans-saxs-combined
+        COMMAND "${Python3_EXECUTABLE}" -B "${NUMAGSANS_CPU_TEST_SCRIPT}" combined "$<TARGET_FILE:NuMagSANS_CPU>"
+    )
+    set_tests_properties(cpu-saxs-analytic cpu-sans-saxs-combined PROPERTIES TIMEOUT 30)
 endif()
