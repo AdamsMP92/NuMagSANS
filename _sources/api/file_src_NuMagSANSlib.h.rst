@@ -48,7 +48,11 @@ Includes
 
 - ``InputData/StructData/NuMagSANSlib_StructureDataExplorer.h`` (:ref:`file_src_InputData_StructData_NuMagSANSlib_StructureDataExplorer.h`)
 
+- ``InputData/XraySLDData/NuMagSANSlib_XraySLDData.h`` (:ref:`file_src_InputData_XraySLDData_NuMagSANSlib_XraySLDData.h`)
+
 - ``OutputData/SANSData/NuMagSANSlib_SANSData.h`` (:ref:`file_src_OutputData_SANSData_NuMagSANSlib_SANSData.h`)
+
+- ``OutputData/SAXSData/NuMagSANSlib_SAXSData.h`` (:ref:`file_src_OutputData_SAXSData_NuMagSANSlib_SAXSData.h`)
 
 - ``OutputData/SpectralData/NuMagSANSlib_SpectralData.h`` (:ref:`file_src_OutputData_SpectralData_NuMagSANSlib_SpectralData.h`)
 
@@ -125,5 +129,5 @@ Functions
 ---------
 
 
-- :ref:`exhale_function_NuMagSANSlib_8h_1a3402897a6b66c8a503dc9a46e85fc494`
+- :ref:`exhale_function_NuMagSANSlib_8h_1ab22c074752d91f2dcdd85664870b09ca`
 

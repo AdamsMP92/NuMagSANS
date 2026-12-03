@@ -16,6 +16,7 @@ Subdirectories
 --------------
 
 - :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_OutputData_SANSData`
+- :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_OutputData_SAXSData`
 - :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_OutputData_SpectralData`
 
 

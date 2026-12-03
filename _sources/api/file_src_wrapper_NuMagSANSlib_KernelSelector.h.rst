@@ -40,3 +40,5 @@ Functions
 
 - :ref:`exhale_function_NuMagSANSlib__KernelSelector_8h_1a65342cd940ebed7e6887b8835b3cf03a`
 
+- :ref:`exhale_function_NuMagSANSlib__KernelSelector_8h_1abdc6229c4feb2f1eeabf91c4082fdd19`
+

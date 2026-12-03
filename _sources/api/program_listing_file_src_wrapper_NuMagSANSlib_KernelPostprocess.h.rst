@@ -54,5 +54,32 @@ Program Listing for File NuMagSANSlib_KernelPostprocess.h
    
    inline void KernelPostprocessRun(InputFileData* InputData, NuMagSANSData* Data) {
    
-       KernelPostprocessRunMulti(InputData, &Data->SANSData, &Data->SANSData_gpu, &Data->SpecData_gpu);
+       if (InputData->NucData_activate_flag || InputData->MagData_activate_flag) {
+           KernelPostprocessRunMulti(InputData, &Data->SANSData, &Data->SANSData_gpu, &Data->SpecData_gpu);
+       }
+   
+       if (InputData->Xray_SLD_activate_flag) {
+           const SAXSOutFlagQuant& SAXSFlags = InputData->SAXSOutFlags;
+   
+           if (SAXSFlags.SAXS1D || SAXSFlags.Corr1D || SAXSFlags.PairDist1D) {
+               int N_q = *Data->SaxsData.N_q;
+               LogSystem::write("run: SAXS azimuthal averaging");
+               AzimuthalAverageSAXS<<<(N_q + 255) / 256, 256>>>(Data->SaxsData_gpu);
+               CheckCUDAKernelRun("AzimuthalAverageSAXS");
+           }
+   
+           if (SAXSFlags.Corr1D || SAXSFlags.PairDist1D) {
+               int N_r = *Data->SaxsData.N_r;
+               LogSystem::write("run: SAXS 1D correlation functions");
+               DistributionFunctionsSAXS<<<(N_r + 255) / 256, 256>>>(Data->SaxsData_gpu);
+               CheckCUDAKernelRun("DistributionFunctionsSAXS");
+           }
+   
+           if (SAXSFlags.Corr2D) {
+               int L_real = (*Data->SaxsData.N_r) * (*Data->SaxsData.N_alpha);
+               LogSystem::write("run: SAXS 2D correlation functions");
+               CorrelationFunction_2D_SAXS<<<(L_real + 255) / 256, 256>>>(Data->SaxsData_gpu);
+               CheckCUDAKernelRun("CorrelationFunction_2D_SAXS");
+           }
+       }
    }

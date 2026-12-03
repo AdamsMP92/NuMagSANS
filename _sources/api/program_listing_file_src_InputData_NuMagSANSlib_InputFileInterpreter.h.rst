@@ -39,6 +39,7 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
    #include <unistd.h>
    #include <algorithm>
    #include <cctype>
+   #include <cmath>
    
    #include "../helper/NuMagSANSlib_RotationMatrix.h"
    
@@ -70,6 +71,14 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
        OutFlag PairDist1D{};
    };
    
+   struct SAXSOutFlagQuant {
+       bool SAXS2D = false;
+       bool SAXS1D = false;
+       bool Corr2D = false;
+       bool Corr1D = false;
+       bool PairDist1D = false;
+   };
+   
    struct PrefixEntry {
        const char* name;
        bool OutFlag::* member;
@@ -83,6 +92,8 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
    struct InputFileData {
    
        string NucDataPath;
+   
+       string Xray_SLD_Path;
    
        string MagDataPath;
    
@@ -103,6 +114,10 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
        bool NucData_ReplicationImport_flag = false;
    
        int NucData_NumberOfReplications = 1;
+   
+       bool Xray_SLD_ReplicationImport_flag = false;
+   
+       int Xray_SLD_NumberOfReplications = 1;
    
        bool MagData_ReplicationImport_flag = false;
    
@@ -194,6 +209,8 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
    
        bool NucData_activate_flag;
    
+       bool Xray_SLD_activate_flag = false;
+   
        bool MagData_activate_flag;
    
        bool StructData_activate_flag;
@@ -260,6 +277,7 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
        bool output_fourier_correlation_matrix_flag;
        */
        OutFlagQuant OutFlags{};
+       SAXSOutFlagQuant SAXSOutFlags{};
    };
    
    inline bool any_active(const OutFlag& f) {
@@ -454,7 +472,13 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
                                             {"_Corr_1D", &OutFlagQuant::Corr1D},
                                             {"_PairDist_1D", &OutFlagQuant::PairDist1D}};
    
-       std::vector<Option<bool>> Output_options;
+       std::vector<Option<bool>> Output_options = {
+           {"SAXS_2D", &InputData->SAXSOutFlags.SAXS2D, false},
+           {"SAXS_1D", &InputData->SAXSOutFlags.SAXS1D, false},
+           {"SAXS_Corr_2D", &InputData->SAXSOutFlags.Corr2D, false},
+           {"SAXS_Corr_1D", &InputData->SAXSOutFlags.Corr1D, false},
+           {"SAXS_PairDist_1D", &InputData->SAXSOutFlags.PairDist1D, false}
+       };
        for (auto& p : prefixes) {
            for (auto& s : suffixes) {
                std::string key = std::string(p.name) + s.name;
@@ -467,6 +491,7 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
    
            {"Loop_Modus", &InputData->Loop_Modus, true},
            {"NucData_activate", &InputData->NucData_activate_flag, true},
+           {"Xray_SLD_activate", &InputData->Xray_SLD_activate_flag, false},
            {"MagData_activate", &InputData->MagData_activate_flag, true},
            {"StructData_activate", &InputData->StructData_activate_flag, true},
            {"RotData_activate", &InputData->RotData_activate_flag, true},
@@ -474,6 +499,7 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
            {"RotDataLoop", &InputData->RotDataLoop_flag, false},
            {"FastLoad", &InputData->FastLoad_flag, false},
            {"NucData_ReplicationImport", &InputData->NucData_ReplicationImport_flag, false},
+           {"Xray_SLD_ReplicationImport", &InputData->Xray_SLD_ReplicationImport_flag, false},
            {"MagData_ReplicationImport", &InputData->MagData_ReplicationImport_flag, false},
            {"Exclude_Zero_Moments", &InputData->ExcludeZeroMoments_flag, true},
            {"Angular_Spec", &InputData->AngularSpec_activate_flag, true},
@@ -491,6 +517,7 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
            {"RotDataLoop_From", &InputData->RotDataLoop_From, false},
            {"RotDataLoop_To", &InputData->RotDataLoop_To, false},
            {"NucData_NumberOfReplications", &InputData->NucData_NumberOfReplications, false},
+           {"Xray_SLD_NumberOfReplications", &InputData->Xray_SLD_NumberOfReplications, false},
            {"MagData_NumberOfReplications", &InputData->MagData_NumberOfReplications, false},
            {"Number_Of_q_Points", &InputData->N_q, true},
            {"Number_Of_theta_Points", &InputData->N_theta, true},
@@ -526,6 +553,7 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
        std::vector<Option<std::string>> string_options = {
    
            {"NucDataPath", &InputData->NucDataPath, true},
+           {"Xray_SLD_Path", &InputData->Xray_SLD_Path, false},
            {"MagDataPath", &InputData->MagDataPath, true},
            {"StructDataFilename", &InputData->StructDataFilename, true},
            {"RotDataFilename", &InputData->RotDataFilename, true},
@@ -708,12 +736,20 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
            LogSystem::write("Error: NucData_ReplicationImport requires NucData_activate = 1.");
            ReplicationImport_CheckFlag = false;
        }
+       if (InputData->Xray_SLD_ReplicationImport_flag && !InputData->Xray_SLD_activate_flag) {
+           LogSystem::write("Error: Xray_SLD_ReplicationImport requires Xray_SLD_activate = 1.");
+           ReplicationImport_CheckFlag = false;
+       }
        if (InputData->MagData_ReplicationImport_flag && InputData->MagData_NumberOfReplications <= 0) {
            LogSystem::write("Error: MagData_NumberOfReplications must be larger than zero.");
            ReplicationImport_CheckFlag = false;
        }
        if (InputData->NucData_ReplicationImport_flag && InputData->NucData_NumberOfReplications <= 0) {
            LogSystem::write("Error: NucData_NumberOfReplications must be larger than zero.");
+           ReplicationImport_CheckFlag = false;
+       }
+       if (InputData->Xray_SLD_ReplicationImport_flag && InputData->Xray_SLD_NumberOfReplications <= 0) {
+           LogSystem::write("Error: Xray_SLD_NumberOfReplications must be larger than zero.");
            ReplicationImport_CheckFlag = false;
        }
    
@@ -758,6 +794,27 @@ Program Listing for File NuMagSANSlib_InputFileInterpreter.h
        check_required(int_options);
        check_required(float_options);
        check_required(string_options);
+   
+       if (InputData->Xray_SLD_activate_flag && InputData->Xray_SLD_Path.empty()) {
+           LogSystem::write("Error: Xray_SLD_activate requires Xray_SLD_Path.");
+           ok = false;
+       }
+       const SAXSOutFlagQuant& SAXSFlags = InputData->SAXSOutFlags;
+       if ((SAXSFlags.SAXS2D || SAXSFlags.SAXS1D || SAXSFlags.Corr2D || SAXSFlags.Corr1D || SAXSFlags.PairDist1D) &&
+           !InputData->Xray_SLD_activate_flag) {
+           LogSystem::write("Error: SAXS outputs require Xray_SLD_activate = 1.");
+           ok = false;
+       }
+       if (InputData->Xray_SLD_activate_flag) {
+           if (!std::isfinite(InputData->Scattering_Volume_V) || InputData->Scattering_Volume_V <= 0.0) {
+               LogSystem::write("Error: SAXS requires a positive finite Scattering_Volume_V.");
+               ok = false;
+           }
+           if (InputData->N_theta <= 1 || InputData->N_r <= 1 || InputData->N_alpha <= 1) {
+               LogSystem::write("Error: SAXS requires more than one theta, r and alpha point.");
+               ok = false;
+           }
+       }
    
        if (!ok) {
            LogSystem::write(" ->-> Error in input file!");

@@ -19,6 +19,7 @@ Subdirectories
 - :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_InputData_NucData`
 - :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_InputData_RotData`
 - :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_InputData_StructData`
+- :ref:`dir__home_runner_work_NuMagSANS_NuMagSANS_src_InputData_XraySLDData`
 
 
 

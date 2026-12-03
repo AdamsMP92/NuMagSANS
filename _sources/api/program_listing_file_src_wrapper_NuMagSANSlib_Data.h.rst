@@ -20,4 +20,7 @@ Program Listing for File NuMagSANSlib_Data.h
        RotationData RotData, RotData_gpu;
        ScatteringData SANSData, SANSData_gpu;
        SpectralData SpecData, SpecData_gpu;
+       XraySLDData XrayData, XrayData_gpu;
+       SAXSData SaxsData, SaxsData_gpu;
+       SAXSScalingFactors SaxsScalFactors;
    };

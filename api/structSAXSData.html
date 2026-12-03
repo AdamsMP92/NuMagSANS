@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Struct SAXSData &#8212; NuMagSANS  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=b457a862" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/collapsible-lists/js/CollapsibleLists.compressed.js?v=73120307"></script>
+    <script src="../_static/collapsible-lists/js/apply-collapsible-lists.js?v=660e4f45"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/structSAXSData';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/NuMagSANScut.png" class="logo__image only-light" alt=""/>
+    <img src="../_static/NuMagSANScut.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title"> </p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../GettingStarted/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorial Slides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../RelatedPublications/index.html">
+    Related Publications
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/AdamsMP92/NuMagSANS">
+    GitHub Repository
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/AdamsMP92" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../GettingStarted/index.html">
+    Getting Started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorial Slides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../examples/index.html">
+    Example Gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../RelatedPublications/index.html">
+    Related Publications
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://github.com/AdamsMP92/NuMagSANS">
+    GitHub Repository
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/AdamsMP92" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github-square fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+        <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Struct SAXSData</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="struct-saxsdata">
+<span id="exhale-struct-structsaxsdata"></span><h1>Struct SAXSData<a class="headerlink" href="#struct-saxsdata" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Defined in <a class="reference internal" href="file_src_OutputData_SAXSData_NuMagSANSlib_SAXSDataStruct.h.html#file-src-outputdata-saxsdata-numagsanslib-saxsdatastruct-h"><span class="std std-ref">File NuMagSANSlib_SAXSDataStruct.h</span></a></p></li>
+</ul>
+<section id="struct-documentation">
+<h2>Struct Documentation<a class="headerlink" href="#struct-documentation" title="Link to this heading">#</a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv48SAXSData">
+<span id="_CPPv38SAXSData"></span><span id="_CPPv28SAXSData"></span><span id="SAXSData"></span><span class="target" id="structSAXSData"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SAXSData</span></span></span><a class="headerlink" href="#_CPPv48SAXSData" title="Link to this definition">#</a><br /></dt>
+<dd><div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData3N_qE">
+<span id="_CPPv3N8SAXSData3N_qE"></span><span id="_CPPv2N8SAXSData3N_qE"></span><span id="SAXSData::N_q__unsigned-iP"></span><span class="target" id="structSAXSData_1a6379a2a536d8054f5ef60cf4e073c420"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">N_q</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData3N_qE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData7N_thetaE">
+<span id="_CPPv3N8SAXSData7N_thetaE"></span><span id="_CPPv2N8SAXSData7N_thetaE"></span><span id="SAXSData::N_theta__unsigned-iP"></span><span class="target" id="structSAXSData_1a53cfcacad2723ea2b276ae0134fa8ece"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">N_theta</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData7N_thetaE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData3N_rE">
+<span id="_CPPv3N8SAXSData3N_rE"></span><span id="_CPPv2N8SAXSData3N_rE"></span><span id="SAXSData::N_r__unsigned-iP"></span><span class="target" id="structSAXSData_1ad6bff01fcf1a9ac242f12ecda399b344"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">N_r</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData3N_rE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData7N_alphaE">
+<span id="_CPPv3N8SAXSData7N_alphaE"></span><span id="_CPPv2N8SAXSData7N_alphaE"></span><span id="SAXSData::N_alpha__unsigned-iP"></span><span class="target" id="structSAXSData_1ac4377cbc995ee94324ec72e6628e3946"></span><span class="kt"><span class="pre">unsigned</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">N_alpha</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData7N_alphaE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5q_minE">
+<span id="_CPPv3N8SAXSData5q_minE"></span><span id="_CPPv2N8SAXSData5q_minE"></span><span id="SAXSData::q_min__floatP"></span><span class="target" id="structSAXSData_1a291f26652d9fbda3bc1fa34537762372"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">q_min</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5q_minE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5q_maxE">
+<span id="_CPPv3N8SAXSData5q_maxE"></span><span id="_CPPv2N8SAXSData5q_maxE"></span><span id="SAXSData::q_max__floatP"></span><span class="target" id="structSAXSData_1a139f0968da237e6b1533da3319e88edd"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">q_max</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5q_maxE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5r_maxE">
+<span id="_CPPv3N8SAXSData5r_maxE"></span><span id="_CPPv2N8SAXSData5r_maxE"></span><span id="SAXSData::r_max__floatP"></span><span class="target" id="structSAXSData_1a8e24299586f201025745c44ae595305a"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">r_max</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5r_maxE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData2dqE">
+<span id="_CPPv3N8SAXSData2dqE"></span><span id="_CPPv2N8SAXSData2dqE"></span><span id="SAXSData::dq__floatP"></span><span class="target" id="structSAXSData_1aebc6d5953866c9248aa1b0d575c10a06"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dq</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData2dqE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData6dthetaE">
+<span id="_CPPv3N8SAXSData6dthetaE"></span><span id="_CPPv2N8SAXSData6dthetaE"></span><span id="SAXSData::dtheta__floatP"></span><span class="target" id="structSAXSData_1a125afa53fd188625f30842eb476a4595"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dtheta</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData6dthetaE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData2drE">
+<span id="_CPPv3N8SAXSData2drE"></span><span id="_CPPv2N8SAXSData2drE"></span><span id="SAXSData::dr__floatP"></span><span class="target" id="structSAXSData_1a07d4a29412593657365697d1a890e1dd"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dr</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData2drE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData6dalphaE">
+<span id="_CPPv3N8SAXSData6dalphaE"></span><span id="_CPPv2N8SAXSData6dalphaE"></span><span id="SAXSData::dalpha__floatP"></span><span class="target" id="structSAXSData_1ac2be9ad0883056c887430cc3c89f9604"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">dalpha</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData6dalphaE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5qy_2DE">
+<span id="_CPPv3N8SAXSData5qy_2DE"></span><span id="_CPPv2N8SAXSData5qy_2DE"></span><span id="SAXSData::qy_2D__floatP"></span><span class="target" id="structSAXSData_1aef98c8345743a31fffd7d3ccb4e6580d"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qy_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5qy_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5qz_2DE">
+<span id="_CPPv3N8SAXSData5qz_2DE"></span><span id="_CPPv2N8SAXSData5qz_2DE"></span><span id="SAXSData::qz_2D__floatP"></span><span class="target" id="structSAXSData_1abde7fef64972df15f6fdf989aa09093f"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">qz_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5qz_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData4q_2DE">
+<span id="_CPPv3N8SAXSData4q_2DE"></span><span id="_CPPv2N8SAXSData4q_2DE"></span><span id="SAXSData::q_2D__floatP"></span><span class="target" id="structSAXSData_1a83de3be9dd92fcb3eadbdcdb8b4c368d"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">q_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData4q_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData8theta_2DE">
+<span id="_CPPv3N8SAXSData8theta_2DE"></span><span id="_CPPv2N8SAXSData8theta_2DE"></span><span id="SAXSData::theta_2D__floatP"></span><span class="target" id="structSAXSData_1adbc04a9b5ffd3e9e922dd1a891f02cb4"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">theta_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData8theta_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5ry_2DE">
+<span id="_CPPv3N8SAXSData5ry_2DE"></span><span id="_CPPv2N8SAXSData5ry_2DE"></span><span id="SAXSData::ry_2D__floatP"></span><span class="target" id="structSAXSData_1a3384c2cd6424af22c1e0425cbbab3f31"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">ry_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5ry_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData5rz_2DE">
+<span id="_CPPv3N8SAXSData5rz_2DE"></span><span id="_CPPv2N8SAXSData5rz_2DE"></span><span id="SAXSData::rz_2D__floatP"></span><span class="target" id="structSAXSData_1a064cd2f611cbf163bfd51cedf4cbc67b"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">rz_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData5rz_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData4r_2DE">
+<span id="_CPPv3N8SAXSData4r_2DE"></span><span id="_CPPv2N8SAXSData4r_2DE"></span><span id="SAXSData::r_2D__floatP"></span><span class="target" id="structSAXSData_1a9bf942e07dd0c881f5566a3015ad2345"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">r_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData4r_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData8alpha_2DE">
+<span id="_CPPv3N8SAXSData8alpha_2DE"></span><span id="_CPPv2N8SAXSData8alpha_2DE"></span><span id="SAXSData::alpha_2D__floatP"></span><span class="target" id="structSAXSData_1a500b4f0e25cfd00d7c95bc6840384300"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">alpha_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData8alpha_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData4q_1DE">
+<span id="_CPPv3N8SAXSData4q_1DE"></span><span id="_CPPv2N8SAXSData4q_1DE"></span><span id="SAXSData::q_1D__floatP"></span><span class="target" id="structSAXSData_1a7527de135b48bbbce4f10a321d20aa96"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">q_1D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData4q_1DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData4r_1DE">
+<span id="_CPPv3N8SAXSData4r_1DE"></span><span id="_CPPv2N8SAXSData4r_1DE"></span><span id="SAXSData::r_1D__floatP"></span><span class="target" id="structSAXSData_1a2e10bfbd8936b09070bcf6bd7cd98834"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">r_1D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData4r_1DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData9I_SAXS_2DE">
+<span id="_CPPv3N8SAXSData9I_SAXS_2DE"></span><span id="_CPPv2N8SAXSData9I_SAXS_2DE"></span><span id="SAXSData::I_SAXS_2D__floatP"></span><span class="target" id="structSAXSData_1a4bcd6bc23555bcc7c5b1f55af09bad28"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">I_SAXS_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData9I_SAXS_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData12Corr_SAXS_2DE">
+<span id="_CPPv3N8SAXSData12Corr_SAXS_2DE"></span><span id="_CPPv2N8SAXSData12Corr_SAXS_2DE"></span><span id="SAXSData::Corr_SAXS_2D__floatP"></span><span class="target" id="structSAXSData_1af8b0502f7f7078df862ea56f134b6570"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">Corr_SAXS_2D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData12Corr_SAXS_2DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData9I_SAXS_1DE">
+<span id="_CPPv3N8SAXSData9I_SAXS_1DE"></span><span id="_CPPv2N8SAXSData9I_SAXS_1DE"></span><span id="SAXSData::I_SAXS_1D__floatP"></span><span class="target" id="structSAXSData_1af2fe636a9c22e76ac046e4d5b569f21f"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">I_SAXS_1D</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData9I_SAXS_1DE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData6p_SAXSE">
+<span id="_CPPv3N8SAXSData6p_SAXSE"></span><span id="_CPPv2N8SAXSData6p_SAXSE"></span><span id="SAXSData::p_SAXS__floatP"></span><span class="target" id="structSAXSData_1ae2018ea2dc8a167cb1f365b2cb832bef"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">p_SAXS</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData6p_SAXSE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N8SAXSData6c_SAXSE">
+<span id="_CPPv3N8SAXSData6c_SAXSE"></span><span id="_CPPv2N8SAXSData6c_SAXSE"></span><span id="SAXSData::c_SAXS__floatP"></span><span class="target" id="structSAXSData_1a227b2123614083a77200c9d7b4380833"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">c_SAXS</span></span></span><a class="headerlink" href="#_CPPv4N8SAXSData6c_SAXSE" title="Link to this definition">#</a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#struct-documentation">Struct Documentation</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv48SAXSData"><code class="docutils literal notranslate"><span class="pre">SAXSData</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData3N_qE"><code class="docutils literal notranslate"><span class="pre">N_q</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData7N_thetaE"><code class="docutils literal notranslate"><span class="pre">N_theta</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData3N_rE"><code class="docutils literal notranslate"><span class="pre">N_r</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData7N_alphaE"><code class="docutils literal notranslate"><span class="pre">N_alpha</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5q_minE"><code class="docutils literal notranslate"><span class="pre">q_min</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5q_maxE"><code class="docutils literal notranslate"><span class="pre">q_max</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5r_maxE"><code class="docutils literal notranslate"><span class="pre">r_max</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData2dqE"><code class="docutils literal notranslate"><span class="pre">dq</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData6dthetaE"><code class="docutils literal notranslate"><span class="pre">dtheta</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData2drE"><code class="docutils literal notranslate"><span class="pre">dr</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData6dalphaE"><code class="docutils literal notranslate"><span class="pre">dalpha</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5qy_2DE"><code class="docutils literal notranslate"><span class="pre">qy_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5qz_2DE"><code class="docutils literal notranslate"><span class="pre">qz_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData4q_2DE"><code class="docutils literal notranslate"><span class="pre">q_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData8theta_2DE"><code class="docutils literal notranslate"><span class="pre">theta_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5ry_2DE"><code class="docutils literal notranslate"><span class="pre">ry_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData5rz_2DE"><code class="docutils literal notranslate"><span class="pre">rz_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData4r_2DE"><code class="docutils literal notranslate"><span class="pre">r_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData8alpha_2DE"><code class="docutils literal notranslate"><span class="pre">alpha_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData4q_1DE"><code class="docutils literal notranslate"><span class="pre">q_1D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData4r_1DE"><code class="docutils literal notranslate"><span class="pre">r_1D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData9I_SAXS_2DE"><code class="docutils literal notranslate"><span class="pre">I_SAXS_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData12Corr_SAXS_2DE"><code class="docutils literal notranslate"><span class="pre">Corr_SAXS_2D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData9I_SAXS_1DE"><code class="docutils literal notranslate"><span class="pre">I_SAXS_1D</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData6p_SAXSE"><code class="docutils literal notranslate"><span class="pre">p_SAXS</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#_CPPv4N8SAXSData6c_SAXSE"><code class="docutils literal notranslate"><span class="pre">c_SAXS</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, Michael P. Adams, Andreas Michels.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

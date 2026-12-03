@@ -33,6 +33,8 @@ Includes
 
 - ``chrono``
 
+- ``cmath``
+
 - ``cublas_v2.h``
 
 - ``cuda_runtime.h``
@@ -87,6 +89,8 @@ Classes
 - :ref:`exhale_struct_structOutFlagQuant`
 
 - :ref:`exhale_struct_structPrefixEntry`
+
+- :ref:`exhale_struct_structSAXSOutFlagQuant`
 
 - :ref:`exhale_struct_structSuffixEntry`
 

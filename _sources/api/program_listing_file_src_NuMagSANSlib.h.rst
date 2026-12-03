@@ -55,9 +55,11 @@ Program Listing for File NuMagSANSlib.h
    #include "InputData/RotData/NuMagSANSlib_RotationDataExplorer.h"
    #include "InputData/MagData/NuMagSANSlib_MagData.h"
    #include "InputData/NucData/NuMagSANSlib_NucData.h"
+   #include "InputData/XraySLDData/NuMagSANSlib_XraySLDData.h"
    #include "InputData/StructData/NuMagSANSlib_StructureData.h"
    #include "InputData/RotData/NuMagSANSlib_RotationData.h"
    #include "OutputData/SANSData/NuMagSANSlib_SANSData.h"
+   #include "OutputData/SAXSData/NuMagSANSlib_SAXSData.h"
    #include "OutputData/SpectralData/NuMagSANSlib_SpectralData.h"
    #include "wrapper/NuMagSANSlib_Data.h"
    #include "gpu_kernels/NuMagSANSlib_gpuKernel.h"
@@ -70,7 +72,19 @@ Program Listing for File NuMagSANSlib.h
    using namespace std;
    
    void NuMagSANS_Calculator(InputFileData* InputData, NucDataProperties* NucDataProp, MagDataProperties* MagDataProp,
+                             XraySLDDataProperties* XrayDataProp,
                              StructDataProperties* StructDataProp, RotDataProperties* RotDataProp, int Data_File_Index) {
+   
+       if (InputData->Xray_SLD_activate_flag) {
+           if (Data_File_Index < 1 || Data_File_Index > XrayDataProp->Number_Of_Files_In_SubFolder) {
+               LogSystem::write(" ->-> Error: XraySLDData file index out of range: " + std::to_string(Data_File_Index));
+               return;
+           }
+           if (XrayDataProp->TotalAtomNumber[Data_File_Index - 1] < XrayDataProp->Number_Of_SubFolders) {
+               LogSystem::write(" ->-> Error: Average XraySLDData point count per object is less than one.");
+               return;
+           }
+       }
    
        LogSystem::write("################################################################################");
        LogSystem::write("## Run - NuMagSANS #############################################################");
@@ -85,7 +99,7 @@ Program Listing for File NuMagSANSlib.h
    
        // initialize data
        NuMagSANSData Data;
-       InitializeData(InputData, NucDataProp, MagDataProp, StructDataProp, RotDataProp, &Data, Data_File_Index);
+       InitializeData(InputData, NucDataProp, MagDataProp, XrayDataProp, StructDataProp, RotDataProp, &Data, Data_File_Index);
    
        // check memory
        LogCurrentGPUMemoryDifference(MemoryBeforeRun);
@@ -128,7 +142,12 @@ Program Listing for File NuMagSANSlib.h
                }
    
                if (!First_Run) {
-                   ResetSANSOutputData(InputData, &Data);
+                   if (InputData->NucData_activate_flag || InputData->MagData_activate_flag) {
+                       ResetSANSOutputData(InputData, &Data);
+                   }
+                   if (InputData->Xray_SLD_activate_flag) {
+                       ResetSAXSOutputData(InputData, &Data);
+                   }
                }
    
                // run gpu kernel

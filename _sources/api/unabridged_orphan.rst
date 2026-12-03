@@ -46,12 +46,22 @@ Directories
 .. toctree::
    :maxdepth: 5
 
+   dir__home_runner_work_NuMagSANS_NuMagSANS_src_InputData_XraySLDData.rst
+
+.. toctree::
+   :maxdepth: 5
+
    dir__home_runner_work_NuMagSANS_NuMagSANS_src_OutputData.rst
 
 .. toctree::
    :maxdepth: 5
 
    dir__home_runner_work_NuMagSANS_NuMagSANS_src_OutputData_SANSData.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   dir__home_runner_work_NuMagSANS_NuMagSANS_src_OutputData_SAXSData.rst
 
 .. toctree::
    :maxdepth: 5
@@ -115,6 +125,26 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_src_gpu_kernels_AtomisticNucSAS_DiluteKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNucSAS_RotDiluteKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNucSAS_StructKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNucSAS_StructRotKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_src_gpu_kernels_AtomisticNuMagSANS_DiluteKernel.h.rst
 
 .. toctree::
@@ -131,6 +161,46 @@ Files
    :maxdepth: 5
 
    file_src_gpu_kernels_AtomisticNuMagSANS_StructRotKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNuMagSAS_DiluteKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNuMagSAS_RotDiluteKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNuMagSAS_StructKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticNuMagSAS_StructRotKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticSAXS_DiluteKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticSAXS_RotDiluteKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticSAXS_StructKernel.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_gpu_kernels_AtomisticSAXS_StructRotKernel.h.rst
 
 .. toctree::
    :maxdepth: 5
@@ -275,6 +345,31 @@ Files
 .. toctree::
    :maxdepth: 5
 
+   file_src_OutputData_SAXSData_NuMagSANSlib_SAXSData.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_OutputData_SAXSData_NuMagSANSlib_SAXSData2csv.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_OutputData_SAXSData_NuMagSANSlib_SAXSData2hdf5.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_OutputData_SAXSData_NuMagSANSlib_SAXSDataStruct.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_OutputData_SAXSData_NuMagSANSlib_SAXSDataTable.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
    file_src_OutputData_SpectralData_NuMagSANSlib_SpectralData.h.rst
 
 .. toctree::
@@ -316,3 +411,13 @@ Files
    :maxdepth: 5
 
    file_src_helper_NuMagSANSlib_TimeMeasure.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_InputData_XraySLDData_NuMagSANSlib_XraySLDData.h.rst
+
+.. toctree::
+   :maxdepth: 5
+
+   file_src_InputData_XraySLDData_NuMagSANSlib_XraySLDDataExplorer.h.rst
