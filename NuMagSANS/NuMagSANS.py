@@ -24,6 +24,7 @@ class NuMagSANS:
         "MM_NonSpinFlip",
         "P_SANSPOL",
         "M_SANSPOL",
+        "SAXS",
     ]
 
     SUFFIXES = [
@@ -68,9 +69,17 @@ class NuMagSANS:
         self,
         executable: str | Path | None = None,
         workdir: str | Path | None = None,
+        *,
+        backend: str = "gpu",
     ):
+        if backend not in ("gpu", "cpu"):
+            raise ValueError(f"Unknown backend {backend!r}. Expected 'gpu' or 'cpu'.")
+
         # Projekt-Root bestimmen (eine Ebene über python/)
         project_root = Path(__file__).resolve().parents[1]
+
+        if executable is None and backend == "cpu":
+            executable = project_root / "build-cpu" / "NuMagSANS_CPU"
 
         if executable is None:
             # Bevorzuge build/NuMagSANS
@@ -96,6 +105,7 @@ class NuMagSANS:
         # foldernames
         NucDataPath="RealSpaceData/NucData",
         MagDataPath="RealSpaceData/MagData",
+        Xray_SLD_Path="",
         StructDataFilename="RealSpaceData/StructData.csv",
         RotDataFilename="RealSpaceData/RotData.csv",
         StructDataPath="RealSpaceData/StructData",
@@ -106,6 +116,7 @@ class NuMagSANS:
         # selection
         NucData_activate=0,
         MagData_activate=0,
+        Xray_SLD_activate=0,
         StructData_activate=0,
         RotData_activate=0,
         FastLoad=0,
@@ -113,6 +124,8 @@ class NuMagSANS:
         NucData_NumberOfReplications=1,
         MagData_ReplicationImport=0,
         MagData_NumberOfReplications=1,
+        Xray_SLD_ReplicationImport=0,
+        Xray_SLD_NumberOfReplications=1,
         Exclude_Zero_Moments=0,
         # fourier
         Fourier_Approach="atomistic",
@@ -187,6 +200,7 @@ class NuMagSANS:
             # ---------------------------
             W("NucDataPath", NucDataPath)
             W("MagDataPath", MagDataPath)
+            W("Xray_SLD_Path", Xray_SLD_Path)
             W("StructDataFilename", StructDataFilename)
             W("RotDataFilename", RotDataFilename)
             W("StructDataPath", StructDataPath)
@@ -200,6 +214,7 @@ class NuMagSANS:
             # ---------------------------
             W("NucData_activate", NucData_activate)
             W("MagData_activate", MagData_activate)
+            W("Xray_SLD_activate", Xray_SLD_activate)
             W("StructData_activate", StructData_activate)
             W("RotData_activate", RotData_activate)
             W("FastLoad", FastLoad)
@@ -207,6 +222,8 @@ class NuMagSANS:
             W("NucData_NumberOfReplications", NucData_NumberOfReplications)
             W("MagData_ReplicationImport", MagData_ReplicationImport)
             W("MagData_NumberOfReplications", MagData_NumberOfReplications)
+            W("Xray_SLD_ReplicationImport", Xray_SLD_ReplicationImport)
+            W("Xray_SLD_NumberOfReplications", Xray_SLD_NumberOfReplications)
             W("Exclude_Zero_Moments", Exclude_Zero_Moments)
 
             # ---------------------------

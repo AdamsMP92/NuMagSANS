@@ -55,6 +55,16 @@ int main(int argc, char* argv[]) {
         }
     }
 
+    // XraySLDDataExplorer ########################################################################
+    XraySLDDataProperties XrayDataProp;
+    if (InputData.Xray_SLD_activate_flag) {
+        if (!XraySLDData_Observer(InputData.Xray_SLD_Path, &XrayDataProp, &InputData)) {
+            LogSystem::write(" ->-> Error in XraySLDData!");
+            LogSystem::write("");
+            return 0;
+        }
+    }
+
     // StructDataExplorer ########################################################################
     StructDataProperties StructDataProp;
     bool Check_StructData_Flag;
@@ -116,6 +126,17 @@ int main(int argc, char* argv[]) {
             return 0;
         }
     }
+    if (InputData.Xray_SLD_activate_flag && (InputData.StructData_activate_flag || InputData.RotData_activate_flag)) {
+        if (EffectiveObjectCount == 0) {
+            EffectiveObjectCount = XrayDataProp.Number_Of_SubFolders;
+        } else if (EffectiveObjectCount != XrayDataProp.Number_Of_SubFolders) {
+            LogSystem::write(" ->-> Error: XraySLDData object count does not match the shared structure or rotation.");
+            LogSystem::write("XraySLDData objects: " + std::to_string(XrayDataProp.Number_Of_SubFolders));
+            LogSystem::write("Effective object count: " + std::to_string(EffectiveObjectCount));
+            LogSystem::write("");
+            return 0;
+        }
+    }
     if (InputData.StructData_activate_flag && EffectiveObjectCount > 0) {
         if (StructDataProp.Number_Of_Elements != EffectiveObjectCount) {
             LogSystem::write(" ->-> Error: StructData entries do not match the effective object count!");
@@ -143,14 +164,14 @@ int main(int argc, char* argv[]) {
         LogSystem::write("loop modus active...");
         for (int k = InputData.Loop_From; k <= InputData.Loop_To; k++) {
             Data_File_Index = k;
-            NuMagSANS_Calculator(&InputData, &NucDataProp, &MagDataProp, &StructDataProp, &RotDataProp,
+            NuMagSANS_Calculator(&InputData, &NucDataProp, &MagDataProp, &XrayDataProp, &StructDataProp, &RotDataProp,
                                  Data_File_Index);
         }
     } else {
         LogSystem::write("user selecting active...");
         for (int k = 0; k < InputData.User_Selection_IndexArray.size(); k++) {
             Data_File_Index = InputData.User_Selection_IndexArray[k];
-            NuMagSANS_Calculator(&InputData, &NucDataProp, &MagDataProp, &StructDataProp, &RotDataProp,
+            NuMagSANS_Calculator(&InputData, &NucDataProp, &MagDataProp, &XrayDataProp, &StructDataProp, &RotDataProp,
                                  Data_File_Index);
         }
     }
