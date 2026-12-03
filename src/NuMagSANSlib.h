@@ -60,8 +60,8 @@
 using namespace std;
 
 void NuMagSANS_Calculator(InputFileData* InputData, NucDataProperties* NucDataProp, MagDataProperties* MagDataProp,
-                          XraySLDDataProperties* XrayDataProp,
-                          StructDataProperties* StructDataProp, RotDataProperties* RotDataProp, int Data_File_Index) {
+                          XraySLDDataProperties* XrayDataProp, StructDataProperties* StructDataProp,
+                          RotDataProperties* RotDataProp, int Data_File_Index) {
 
     if (InputData->Xray_SLD_activate_flag) {
         if (Data_File_Index < 1 || Data_File_Index > XrayDataProp->Number_Of_Files_In_SubFolder) {
@@ -87,7 +87,8 @@ void NuMagSANS_Calculator(InputFileData* InputData, NucDataProperties* NucDataPr
 
     // initialize data
     NuMagSANSData Data;
-    InitializeData(InputData, NucDataProp, MagDataProp, XrayDataProp, StructDataProp, RotDataProp, &Data, Data_File_Index);
+    InitializeData(InputData, NucDataProp, MagDataProp, XrayDataProp, StructDataProp, RotDataProp, &Data,
+                   Data_File_Index);
 
     // check memory
     LogCurrentGPUMemoryDifference(MemoryBeforeRun);

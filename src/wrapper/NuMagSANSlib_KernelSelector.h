@@ -115,8 +115,8 @@ inline void SelectSAXSKernelRun(InputFileData* InputData, NuMagSANSData* Data) {
     LogSystem::write("total number of SAXS Fourier space bins: " + std::to_string(L));
 
     // SAXS without structure or rotation data
-    if (InputData->NucData_activate_flag == 0 &&
-        InputData->StructData_activate_flag == 0 && InputData->RotData_activate_flag == 0) {
+    if (InputData->NucData_activate_flag == 0 && InputData->StructData_activate_flag == 0 &&
+        InputData->RotData_activate_flag == 0) {
         LogSystem::write("run: Atomistic_SAXS_Kernel_dilute");
         Atomistic_SAXS_Kernel_dilute<<<(L + 255) / 256, 256>>>(Data->XrayData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_SAXS_Kernel_dilute");
@@ -125,8 +125,8 @@ inline void SelectSAXSKernelRun(InputFileData* InputData, NuMagSANSData* Data) {
     if (InputData->MagData_activate_flag == 0 && InputData->NucData_activate_flag == 1 &&
         InputData->StructData_activate_flag == 0 && InputData->RotData_activate_flag == 0) {
         LogSystem::write("run: Atomistic_NucSAS_Kernel_dilute");
-        Atomistic_NucSAS_Kernel_dilute<<<(L + 255) / 256, 256>>>(
-            Data->NucData_gpu, Data->XrayData_gpu, Data->SANSData_gpu, Data->SaxsData_gpu);
+        Atomistic_NucSAS_Kernel_dilute<<<(L + 255) / 256, 256>>>(Data->NucData_gpu, Data->XrayData_gpu,
+                                                                 Data->SANSData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_NucSAS_Kernel_dilute");
     }
 
@@ -139,8 +139,8 @@ inline void SelectSAXSKernelRun(InputFileData* InputData, NuMagSANSData* Data) {
     }
 
     // SAXS with structure data
-    if (InputData->NucData_activate_flag == 0 &&
-        InputData->StructData_activate_flag == 1 && InputData->RotData_activate_flag == 0) {
+    if (InputData->NucData_activate_flag == 0 && InputData->StructData_activate_flag == 1 &&
+        InputData->RotData_activate_flag == 0) {
         LogSystem::write("run: Atomistic_SAXS_Kernel");
         Atomistic_SAXS_Kernel<<<(L + 255) / 256, 256>>>(Data->XrayData_gpu, Data->StructData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_SAXS_Kernel");
@@ -149,26 +149,26 @@ inline void SelectSAXSKernelRun(InputFileData* InputData, NuMagSANSData* Data) {
     if (InputData->MagData_activate_flag == 0 && InputData->NucData_activate_flag == 1 &&
         InputData->StructData_activate_flag == 1 && InputData->RotData_activate_flag == 0) {
         LogSystem::write("run: Atomistic_NucSAS_Kernel");
-        Atomistic_NucSAS_Kernel<<<(L + 255) / 256, 256>>>(
-            Data->NucData_gpu, Data->XrayData_gpu, Data->StructData_gpu, Data->SANSData_gpu, Data->SaxsData_gpu);
+        Atomistic_NucSAS_Kernel<<<(L + 255) / 256, 256>>>(Data->NucData_gpu, Data->XrayData_gpu, Data->StructData_gpu,
+                                                          Data->SANSData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_NucSAS_Kernel");
     }
 
     if (InputData->MagData_activate_flag == 1 && InputData->NucData_activate_flag == 1 &&
         InputData->StructData_activate_flag == 1 && InputData->RotData_activate_flag == 0) {
         LogSystem::write("run: Atomistic_NuMagSAS_Kernel");
-        Atomistic_NuMagSAS_Kernel<<<(L + 255) / 256, 256>>>(
-            Data->NucData_gpu, Data->MagData_gpu, Data->XrayData_gpu, Data->StructData_gpu, Data->SANSData_gpu,
-            Data->SaxsData_gpu);
+        Atomistic_NuMagSAS_Kernel<<<(L + 255) / 256, 256>>>(Data->NucData_gpu, Data->MagData_gpu, Data->XrayData_gpu,
+                                                            Data->StructData_gpu, Data->SANSData_gpu,
+                                                            Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_NuMagSAS_Kernel");
     }
 
     // SAXS with rotation data and without structure data
-    if (InputData->NucData_activate_flag == 0 &&
-        InputData->StructData_activate_flag == 0 && InputData->RotData_activate_flag == 1) {
+    if (InputData->NucData_activate_flag == 0 && InputData->StructData_activate_flag == 0 &&
+        InputData->RotData_activate_flag == 1) {
         LogSystem::write("run: Atomistic_SAXS_Kernel_RotDilute");
         Atomistic_SAXS_Kernel_RotDilute<<<(L + 255) / 256, 256>>>(Data->XrayData_gpu, Data->RotData_gpu,
-                                                                Data->SaxsData_gpu);
+                                                                  Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_SAXS_Kernel_RotDilute");
     }
 
@@ -183,27 +183,27 @@ inline void SelectSAXSKernelRun(InputFileData* InputData, NuMagSANSData* Data) {
     if (InputData->MagData_activate_flag == 1 && InputData->NucData_activate_flag == 1 &&
         InputData->StructData_activate_flag == 0 && InputData->RotData_activate_flag == 1) {
         LogSystem::write("run: Atomistic_NuMagSAS_Kernel_RotDilute");
-        Atomistic_NuMagSAS_Kernel_RotDilute<<<(L + 255) / 256, 256>>>(
-            Data->NucData_gpu, Data->MagData_gpu, Data->XrayData_gpu, Data->RotData_gpu, Data->SANSData_gpu,
-            Data->SaxsData_gpu);
+        Atomistic_NuMagSAS_Kernel_RotDilute<<<(L + 255) / 256, 256>>>(Data->NucData_gpu, Data->MagData_gpu,
+                                                                      Data->XrayData_gpu, Data->RotData_gpu,
+                                                                      Data->SANSData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_NuMagSAS_Kernel_RotDilute");
     }
 
     // SAXS with structure and rotation data
-    if (InputData->NucData_activate_flag == 0 &&
-        InputData->StructData_activate_flag == 1 && InputData->RotData_activate_flag == 1) {
+    if (InputData->NucData_activate_flag == 0 && InputData->StructData_activate_flag == 1 &&
+        InputData->RotData_activate_flag == 1) {
         LogSystem::write("run: Atomistic_SAXS_Kernel_StructRot");
-        Atomistic_SAXS_Kernel_StructRot<<<(L + 255) / 256, 256>>>(
-            Data->XrayData_gpu, Data->StructData_gpu, Data->RotData_gpu, Data->SaxsData_gpu);
+        Atomistic_SAXS_Kernel_StructRot<<<(L + 255) / 256, 256>>>(Data->XrayData_gpu, Data->StructData_gpu,
+                                                                  Data->RotData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_SAXS_Kernel_StructRot");
     }
 
     if (InputData->MagData_activate_flag == 0 && InputData->NucData_activate_flag == 1 &&
         InputData->StructData_activate_flag == 1 && InputData->RotData_activate_flag == 1) {
         LogSystem::write("run: Atomistic_NucSAS_Kernel_StructRot");
-        Atomistic_NucSAS_Kernel_StructRot<<<(L + 255) / 256, 256>>>(
-            Data->NucData_gpu, Data->XrayData_gpu, Data->StructData_gpu, Data->RotData_gpu, Data->SANSData_gpu,
-            Data->SaxsData_gpu);
+        Atomistic_NucSAS_Kernel_StructRot<<<(L + 255) / 256, 256>>>(Data->NucData_gpu, Data->XrayData_gpu,
+                                                                    Data->StructData_gpu, Data->RotData_gpu,
+                                                                    Data->SANSData_gpu, Data->SaxsData_gpu);
         CheckCUDAKernelRun("Atomistic_NucSAS_Kernel_StructRot");
     }
 
@@ -221,8 +221,8 @@ inline void SelectKernelRun(InputFileData* InputData, NuMagSANSData* Data) {
 
     bool use_combined_kernel = InputData->NucData_activate_flag && InputData->Xray_SLD_activate_flag;
     if ((InputData->NucData_activate_flag || InputData->MagData_activate_flag) && !use_combined_kernel) {
-        SelectKernelRunMulti(InputData, &Data->NucData_gpu, &Data->MagData_gpu, &Data->StructData_gpu, &Data->RotData_gpu,
-                             &Data->SANSData, &Data->SANSData_gpu);
+        SelectKernelRunMulti(InputData, &Data->NucData_gpu, &Data->MagData_gpu, &Data->StructData_gpu,
+                             &Data->RotData_gpu, &Data->SANSData, &Data->SANSData_gpu);
     }
 
     if (InputData->Xray_SLD_activate_flag) {

@@ -146,12 +146,8 @@ __global__ void Atomistic_NucSAS_Kernel_RotDilute(NuclearData NucData, XraySLDDa
                           RotData.RotMat[9 * k + 8] * XrayData.z[l + N_cum_xray];
 
                 // atomic position composition
-                Y_xray = XrayData.RotMat[1] * xr_xray +
-                         XrayData.RotMat[4] * yr_xray +
-                         XrayData.RotMat[7] * zr_xray;
-                Z_xray = XrayData.RotMat[2] * xr_xray +
-                         XrayData.RotMat[5] * yr_xray +
-                         XrayData.RotMat[8] * zr_xray;
+                Y_xray = XrayData.RotMat[1] * xr_xray + XrayData.RotMat[4] * yr_xray + XrayData.RotMat[7] * zr_xray;
+                Z_xray = XrayData.RotMat[2] * xr_xray + XrayData.RotMat[5] * yr_xray + XrayData.RotMat[8] * zr_xray;
 
                 // phase function
                 Psi_xray = Y_xray * SaxsData.qy_2D[i] + Z_xray * SaxsData.qz_2D[i];

@@ -532,13 +532,11 @@ bool ReadCSV__Input_File_Interpreter(string filename, InputFileData* InputData) 
                                          {"_Corr_1D", &OutFlagQuant::Corr1D},
                                          {"_PairDist_1D", &OutFlagQuant::PairDist1D}};
 
-    std::vector<Option<bool>> Output_options = {
-        {"SAXS_2D", &InputData->SAXSOutFlags.SAXS2D, false},
-        {"SAXS_1D", &InputData->SAXSOutFlags.SAXS1D, false},
-        {"SAXS_Corr_2D", &InputData->SAXSOutFlags.Corr2D, false},
-        {"SAXS_Corr_1D", &InputData->SAXSOutFlags.Corr1D, false},
-        {"SAXS_PairDist_1D", &InputData->SAXSOutFlags.PairDist1D, false}
-    };
+    std::vector<Option<bool>> Output_options = {{"SAXS_2D", &InputData->SAXSOutFlags.SAXS2D, false},
+                                                {"SAXS_1D", &InputData->SAXSOutFlags.SAXS1D, false},
+                                                {"SAXS_Corr_2D", &InputData->SAXSOutFlags.Corr2D, false},
+                                                {"SAXS_Corr_1D", &InputData->SAXSOutFlags.Corr1D, false},
+                                                {"SAXS_PairDist_1D", &InputData->SAXSOutFlags.PairDist1D, false}};
     for (auto& p : prefixes) {
         for (auto& s : suffixes) {
             std::string key = std::string(p.name) + s.name;

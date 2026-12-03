@@ -13,9 +13,8 @@
 //   Joint SANS and SAXS from an assembly with explicit object positions and
 //   object-wise local orientations.
 
-__global__ void Atomistic_NucSAS_Kernel_StructRot(NuclearData NucData, XraySLDData XrayData,
-                                                  StructureData StructData, RotationData RotData,
-                                                  ScatteringData SANSData, SAXSData SaxsData) {
+__global__ void Atomistic_NucSAS_Kernel_StructRot(NuclearData NucData, XraySLDData XrayData, StructureData StructData,
+                                                  RotationData RotData, ScatteringData SANSData, SAXSData SaxsData) {
 
     // Input information:
     // N     : number of atoms
