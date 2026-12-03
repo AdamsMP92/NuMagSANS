@@ -506,11 +506,15 @@ results are written.</p>
 <td><p>Local nuclear scattering-length-density data of one or more objects.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">NucData/Object_1/n_1.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">NucData/Object_2/n_1.csv</span></code>, …</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StructData</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Xray_SLD</span></code></p></td>
+<td><p>Local X-ray scattering lengths of one or more objects.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Xray_SLD/Object_1/xray_1.dat</span></code>, <code class="docutils literal notranslate"><span class="pre">Xray_SLD/Object_2/xray_1.dat</span></code>, …</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StructData</span></code></p></td>
 <td><p>Object-center translations. One row per object with <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span></code>.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">StructData.csv</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RotData</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RotData</span></code></p></td>
 <td><p>Object-wise local rotations. One row per object with three Euler angles
 in radians; the axis sequence is selected by <code class="docutils literal notranslate"><span class="pre">RotDataConvention</span></code>.</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RotData.csv</span></code> or <code class="docutils literal notranslate"><span class="pre">RotData/RotData_1.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">RotData/RotData_2.csv</span></code>, …</p></td>
@@ -520,7 +524,7 @@ in radians; the axis sequence is selected by <code class="docutils literal notra
 </div>
 <p>This separation allows several system types to be represented with the same
 backend: fully materialized micromagnetic or atomistic datasets can be imported
-directly through <code class="docutils literal notranslate"><span class="pre">MagData</span></code> and/or <code class="docutils literal notranslate"><span class="pre">NucData</span></code>, while object-based assemblies
+directly through the relevant local data layers, while object-based assemblies
 can additionally use <code class="docutils literal notranslate"><span class="pre">StructData</span></code> and <code class="docutils literal notranslate"><span class="pre">RotData</span></code> to translate and rotate
 local object data without rewriting the object files.</p>
 <section id="nucdatapath">
@@ -573,6 +577,34 @@ Options: <code class="docutils literal notranslate"><span class="pre">0</span></
 </pre></div>
 </div>
 </section>
+<section id="xray-sld-path-and-xray-sld-activate">
+<span id="parameter-xray-sld"></span><h3>Xray_SLD_Path and Xray_SLD_activate<a class="headerlink" href="#xray-sld-path-and-xray-sld-activate" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Xray_SLD_Path</span></code> points to the root of the X-ray data directory and defaults
+to an empty string. Set <code class="docutils literal notranslate"><span class="pre">Xray_SLD_activate=1</span></code> to enable the input, which is
+disabled by default. Each numbered object folder contains one numbered file
+per dataset, for example <code class="docutils literal notranslate"><span class="pre">RealSpaceData/Xray_SLD/Object_1/xray_1.dat</span></code>.</p>
+<p>The files contain headerless, whitespace-separated rows in the order
+<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">y</span> <span class="pre">z</span> <span class="pre">b_xray_fm</span></code>. The fourth column is a signed real X-ray scattering
+length per point in femtometres. For a voxel with SLD contrast
+<span class="math notranslate nohighlight">\(\Delta\rho_X\)</span>, use the integrated contrast
+<span class="math notranslate nohighlight">\(b_X = \Delta\rho_X\Delta V\)</span> converted to femtometres.</p>
+<p>On import, NuMagSANS applies <code class="docutils literal notranslate"><span class="pre">XYZ_Unit_Factor</span></code> to convert the coordinates
+to nanometres. For each object, it subtracts the arithmetic mean of the
+converted positions from every point. Each point contributes equally to
+that mean. With <code class="docutils literal notranslate"><span class="pre">Xray_SLD_ReplicationImport=1</span></code>, NuMagSANS centers the
+single template before generating <code class="docutils literal notranslate"><span class="pre">Xray_SLD_NumberOfReplications</span></code> objects.</p>
+<p>NuMagSANS centers the X-ray, nuclear, and magnetic point lists independently.
+For an assembly, <code class="docutils literal notranslate"><span class="pre">StructData</span></code> gives the positions of those centers.
+When <code class="docutils literal notranslate"><span class="pre">RotData</span></code> is active, it rotates each centered point cloud before placement.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sim</span><span class="o">.</span><span class="n">write_config</span><span class="p">(</span>
+    <span class="o">...</span><span class="p">,</span>
+    <span class="n">Xray_SLD_Path</span><span class="o">=</span><span class="s2">"RealSpaceData/Xray_SLD"</span><span class="p">,</span>
+    <span class="n">Xray_SLD_activate</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">enable_outputs</span><span class="o">=</span><span class="p">[</span><span class="s2">"SAXS_1D"</span><span class="p">,</span> <span class="s2">"SAXS_2D"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
 <section id="structdatafilename">
 <span id="parameter-structdatafilename"></span><h3>StructDataFilename<a class="headerlink" href="#structdatafilename" title="Link to this heading">#</a></h3>
 <p>Default path <code class="docutils literal notranslate"><span class="pre">RealSpaceData/StructData.csv</span></code></p>
@@ -617,9 +649,9 @@ object-center translation table.</p>
 <section id="supported-data-layer-combinations">
 <h3>Supported Data-Layer Combinations<a class="headerlink" href="#supported-data-layer-combinations" title="Link to this heading">#</a></h3>
 <p>The atomistic backend supports pure magnetic, pure nuclear, and combined
-nuclear-magnetic calculations. Each of these can be evaluated without assembly
-metadata, with <code class="docutils literal notranslate"><span class="pre">StructData</span></code>, with <code class="docutils literal notranslate"><span class="pre">RotData</span></code>, or with both <code class="docutils literal notranslate"><span class="pre">StructData</span></code> and
-<code class="docutils literal notranslate"><span class="pre">RotData</span></code>.</p>
+nuclear-magnetic SANS calculations. SAXS can run alone or alongside any of
+these SANS calculations. Each combination supports <code class="docutils literal notranslate"><span class="pre">StructData</span></code>,
+<code class="docutils literal notranslate"><span class="pre">RotData</span></code>, or both as optional assembly metadata.</p>
 <p>The main combinations are:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -637,13 +669,16 @@ metadata, with <code class="docutils literal notranslate"><span class="pre">Stru
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MagData</span> <span class="pre">+</span> <span class="pre">NucData</span></code></p></td>
 <td><p>Combined nuclear-magnetic scattering from local real-space data.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">+</span> <span class="pre">StructData</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Xray_SLD</span></code></p></td>
+<td><p>SAXS from local X-ray scattering lengths.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">+</span> <span class="pre">StructData</span></code></p></td>
 <td><p>Local objects are translated by object-center positions.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">+</span> <span class="pre">RotData</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">+</span> <span class="pre">RotData</span></code></p></td>
 <td><p>Local objects are rotated individually before scattering is computed.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">+</span> <span class="pre">StructData</span> <span class="pre">+</span> <span class="pre">RotData</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">...</span> <span class="pre">+</span> <span class="pre">StructData</span> <span class="pre">+</span> <span class="pre">RotData</span></code></p></td>
 <td><p>Local objects are individually rotated and then placed at object-center positions.</p></td>
 </tr>
 </tbody>
@@ -2830,6 +2865,7 @@ I^{-}(q)\, j_0(qr)\, q^2 \, dq\]</div>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nucdata-activate">NucData_activate</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magdatapath">MagDataPath</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magdata-activate">MagData_activate</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#xray-sld-path-and-xray-sld-activate">Xray_SLD_Path and Xray_SLD_activate</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#structdatafilename">StructDataFilename</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#structdata-activate">StructData_activate</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#structdatapath">StructDataPath</a></li>
