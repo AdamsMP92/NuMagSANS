@@ -12,10 +12,10 @@ from ..AssemblyBaseDesigner.AssemblyBaseAnalyzer import (
 from ..AssemblyBaseDesigner.AssemblyBaseTemplates import (
     write_monodisperse_spherical_nanoparticle_base,
 )
-from ..AssemblyBaseMagnetizer.AssemblyBaseMagnetizer import (
+from ..AssemblyBase_Magnetization_Setter.AssemblyBaseMagnetizer import (
     write_spherical_magnetization_data,
 )
-from ..AssemblyBaseMagnetizer.MagnetizationBaseTemplates import (
+from ..AssemblyBase_Magnetization_Setter.MagnetizationBaseTemplates import (
     spherical_vortex_magnetization_base,
 )
 

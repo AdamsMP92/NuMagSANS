@@ -1,13 +1,13 @@
 import numpy as np
 import pytest
 
-from NuMagSANS.SystemDesigner.AssemblyBaseMagnetizer import evaluate_vector_field
-from NuMagSANS.SystemDesigner.AssemblyBaseMagnetizer.VectorFieldModels.OperatorKernelVectorFieldLib import (
+from NuMagSANS.SystemDesigner.AssemblyBase_Magnetization_Setter import evaluate_vector_field
+from NuMagSANS.SystemDesigner.AssemblyBase_Magnetization_Setter.VectorFieldModels.OperatorKernelVectorFieldLib import (
     GaussianKernel,
     SechKernel,
     build_operator_kernel_model,
 )
-from NuMagSANS.SystemDesigner.AssemblyBaseMagnetizer.VectorFieldModels.SphericalVectorFieldLib import (
+from NuMagSANS.SystemDesigner.AssemblyBase_Magnetization_Setter.VectorFieldModels.SphericalVectorFieldLib import (
     unit_field as spherical_unit_field,
 )
 
