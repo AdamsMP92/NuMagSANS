@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
+import pyvista as pv
 
 
 def set_equal_aspect_3d(ax, x, y, z):
@@ -50,29 +51,33 @@ def _atomtype_label(crystal):
 
 
 def scatter_plot_crystal(crystal, title):
-    """Plot crystal positions as a 3D scatter plot with equal axis scaling."""
-    fig = plt.figure(figsize=(8, 8))
-    ax = fig.add_subplot(111, projection="3d")
+    """Plot crystal positions with individual colors for each atom type."""
+    import pyvista as pv
 
-    ax.scatter(
+    positions = np.column_stack((
         crystal["x"],
         crystal["y"],
         crystal["z"],
-        s=36,
-        c="#a83232",
-        edgecolors="#2b2b2b",
-        linewidths=0.35,
-        alpha=0.9,
-        label=_atomtype_label(crystal),
-    )
+    ))
 
-    set_equal_aspect_3d(ax, crystal["x"], crystal["y"], crystal["z"])
+    atomtypes = np.asarray(crystal["atomtype"])
 
-    ax.set_title(title)
-    ax.set_xlabel("x")
-    ax.set_ylabel("y")
-    ax.set_zlabel("z")
-    ax.legend(loc="upper right")
+    plotter = pv.Plotter()
+    plotter.set_color_cycler("default")
 
-    plt.tight_layout()
-    plt.show()
+    for atomtype in np.unique(atomtypes):
+        mask = atomtypes == atomtype
+
+        plotter.add_points(
+            positions[mask],
+            render_points_as_spheres=True,
+            point_size=10,
+            label=str(atomtype),
+        )
+
+    plotter.add_title(title)
+    plotter.add_axes()
+    plotter.add_legend()
+    plotter.show_grid()
+    plotter.enable_parallel_projection()
+    plotter.show()

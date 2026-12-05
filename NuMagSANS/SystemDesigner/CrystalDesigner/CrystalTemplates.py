@@ -159,9 +159,147 @@ def sc_cylinder_crystal(a, R, h, atomtype):
     return crystal
 
 
+
+def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O):
+    """Create a spherical cut from a cubic spinel lattice.
+
+    Space group: Fd-3m (No. 227), origin choice 2.
+
+    The conventional unit cell contains:
+        8 tetrahedral cation sites (8a)
+        16 octahedral cation sites (16d)
+        32 oxygen sites (32e)
+
+    Parameters
+    ----------
+    a : float
+        Cubic lattice constant.
+    R : float
+        Radius of the spherical cut.
+    u : float
+        Fractional oxygen position parameter.
+    atomtype_A : object
+        Atom type label for tetrahedral sites.
+    atomtype_B : object
+        Atom type label for octahedral sites.
+    atomtype_O : object
+        Atom type label for oxygen sites.
+
+    Returns
+    -------
+    dict
+        Crystal dictionary containing positions, atom types,
+        base mapping arrays, and lattice metadata.
+    """
+    # Cubic lattice directions.
+    u1 = [1, 0, 0]
+    u2 = [0, 1, 0]
+    u3 = [0, 0, 1]
+
+    # Face-centered cubic translations.
+    translations = np.array([
+        [0.0, 0.0, 0.0],
+        [0.0, 0.5, 0.5],
+        [0.5, 0.0, 0.5],
+        [0.5, 0.5, 0.0],
+    ])
+
+    # Tetrahedral cation sites (8a).
+    basis_A = np.array([
+        [1/8, 1/8, 1/8],
+        [7/8, 7/8, 7/8],
+    ])
+
+    # Octahedral cation sites (16d).
+    basis_B = np.array([
+        [1/2, 1/2, 1/2],
+        [1/2, 1/4, 1/4],
+        [1/4, 1/2, 1/4],
+        [1/4, 1/4, 1/2],
+    ])
+
+    # Oxygen sites (32e).
+    basis_O = np.array([
+        [u, u, u],
+        [u, 1/4 - u, 1/4 - u],
+        [1/4 - u, u, 1/4 - u],
+        [1/4 - u, 1/4 - u, u],
+        [-u, -u, -u],
+        [-u, 1/4 + u, 1/4 + u],
+        [1/4 + u, -u, 1/4 + u],
+        [1/4 + u, 1/4 + u, -u],
+    ])
+
+    # Generate fractional coordinates of the conventional unit cell.
+    positions_A = (
+        basis_A[:, None, :] + translations[None, :, :]
+    ).reshape(-1, 3) % 1.0
+
+    positions_B = (
+        basis_B[:, None, :] + translations[None, :, :]
+    ).reshape(-1, 3) % 1.0
+
+    positions_O = (
+        basis_O[:, None, :] + translations[None, :, :]
+    ).reshape(-1, 3) % 1.0
+
+    # Convert fractional coordinates to Cartesian coordinates.
+    positions = a * np.vstack((
+        positions_A,
+        positions_B,
+        positions_O,
+    ))
+
+    # Assign atom type labels.
+    atomtypes = (
+        [atomtype_A] * 8
+        + [atomtype_B] * 16
+        + [atomtype_O] * 32
+    )
+
+    # Build the crystal base.
+    base = crystal_base(
+        x=positions[:, 0],
+        y=positions[:, 1],
+        z=positions[:, 2],
+        atomtype=atomtypes,
+    )
+
+    # Number of repetitions along each lattice direction.
+    N = 2 * np.ceil(R / a) + 1
+
+    # Repeat the conventional unit cell.
+    crystal = crystal_repeater(
+        crystal_base=base,
+        a1=a,
+        a2=a,
+        a3=a,
+        N1=N,
+        N2=N,
+        N3=N,
+        u1=u1,
+        u2=u2,
+        u3=u3,
+    )
+
+    # Center the crystal.
+    crystal = crystal_centering(crystal)
+
+    # Keep all atoms inside or on the spherical boundary.
+    crystal = implicit_crystal_operator(
+        crystal,
+        "x**2 + y**2 + z**2 - R**2",
+        {"R": R},
+    )
+
+    return crystal
+
+
+
 CRYSTAL_TEMPLATE_REGISTRY = {
     "sc_sphere_crystal": sc_sphere_crystal,
     "sc_cylinder_crystal": sc_cylinder_crystal,
+    "spinel_sphere_crystal": spinel_sphere_crystal,
 }
 
 
