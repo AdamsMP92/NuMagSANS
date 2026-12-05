@@ -2,7 +2,7 @@
    :maxdepth: 2
    :hidden:
 
-   Home <index>
+   Home <self>
    Getting Started <GettingStarted/index>
    Tutorial Slides <tutorials/index>
    Example Gallery <examples/index>

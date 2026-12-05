@@ -150,6 +150,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
     Getting Started
@@ -279,6 +286,13 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../index.html">
+    Home
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="index.html">
     Getting Started
@@ -559,7 +573,7 @@ magnetization vector components <code class="docutils literal notranslate"><span
 <p>For atomistic systems, the coordinates are commonly given in nanometers and
 the atomic magnetic moments in units of the Bohr magneton. The relevant minimal
 configuration is:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 NucData_activate = 0;
 StructData_activate = 0;
 RotData_activate = 0;
@@ -590,14 +604,14 @@ so on.</p>
 </div>
 <p>The file format is the same as in Scenario 1. The selected file index is
 controlled by <code class="docutils literal notranslate"><span class="pre">User_Selection</span></code> or by <code class="docutils literal notranslate"><span class="pre">Loop_Modus</span></code>.</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 MagDataPath = RealSpaceData/MagData;
 Loop_Modus = 0;
 User_Selection = {1, 2, 3};
 </pre></div>
 </div>
 <p>Alternatively, a consecutive range can be selected through the loop settings:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>Loop_Modus = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Loop_Modus = 1;
 Loop_From = 1;
 Loop_To = 3;
 </pre></div>
@@ -649,7 +663,7 @@ contrast value:</p>
 </pre></div>
 </div>
 <p>For a combined nuclear-magnetic calculation, both data layers are activated:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 NucData_activate = 1;
 MagDataPath = RealSpaceData/MagData;
 NucDataPath = RealSpaceData/NucData;
@@ -681,7 +695,7 @@ contains the center translation of one local object:</p>
 </div>
 <p>The row order follows the object-folder order. For the example above, row 1
 belongs to <code class="docutils literal notranslate"><span class="pre">Object_1</span></code> and row 2 belongs to <code class="docutils literal notranslate"><span class="pre">Object_2</span></code>.</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 StructData_activate = 1;
 MagDataPath = RealSpaceData/MagData;
 StructDataFilename = RealSpaceData/StructData.csv;
@@ -715,7 +729,7 @@ which preserves the historical interpretation
 <span class="math notranslate nohighlight">\(R = R_z(\alpha) R_y(\beta) R_z(\gamma)\)</span>. For example,
 <code class="docutils literal notranslate"><span class="pre">RotDataConvention</span> <span class="pre">=</span> <span class="pre">xyz</span></code> defines
 <span class="math notranslate nohighlight">\(R = R_x(\mathrm{angle}_1)R_y(\mathrm{angle}_2)R_z(\mathrm{angle}_3)\)</span>.</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 RotData_activate = 1;
 MagDataPath = RealSpaceData/MagData;
 RotDataFilename = RealSpaceData/RotData.csv;
@@ -744,7 +758,7 @@ translations.</p>
 <p>Both metadata files must contain one row per local object, and the row order
 must be consistent between them. This scenario is the standard organization
 for an explicitly materialized assembly of local objects.</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 StructData_activate = 1;
 RotData_activate = 1;
 MagDataPath = RealSpaceData/MagData;
@@ -782,7 +796,7 @@ imported once, while NuMagSANS loops over selected <code class="docutils literal
 single-file <code class="docutils literal notranslate"><span class="pre">StructData.csv</span></code> case, and each <code class="docutils literal notranslate"><span class="pre">RotData_#.csv</span></code> file follows
 the same row convention as the single-file <code class="docutils literal notranslate"><span class="pre">RotData.csv</span></code> case. The active
 files can be selected explicitly:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>StructData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>StructData_activate = 1;
 StructDataLoop = 1;
 StructDataPath = RealSpaceData/StructData;
 StructData_User_Selection = {1, 2, 3};
@@ -793,7 +807,7 @@ RotData_User_Selection = {1, 2, 3};
 </pre></div>
 </div>
 <p>or through a consecutive loop range:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>StructDataLoop = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>StructDataLoop = 1;
 StructDataLoop_From = 1;
 StructDataLoop_To = 3;
 RotDataLoop = 1;
@@ -847,7 +861,7 @@ template object is stored and NuMagSANS replicates it internally during import.<
 </pre></div>
 </div>
 <p>The corresponding configuration is:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MagData_activate = 1;
 MagData_ReplicationImport = 1;
 MagData_NumberOfReplications = 5000;
 </pre></div>
@@ -858,7 +872,7 @@ from explicitly storing <code class="docutils literal notranslate"><span class="
 or <code class="docutils literal notranslate"><span class="pre">RotData</span></code> is active, the number of entries in those metadata files must
 match the number of replications.</p>
 <p>The same mechanism is available for nuclear data through:</p>
-<div class="highlight-conf notranslate"><div class="highlight"><pre><span></span>NucData_activate = 1;
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>NucData_activate = 1;
 NucData_ReplicationImport = 1;
 NucData_NumberOfReplications = 5000;
 </pre></div>
