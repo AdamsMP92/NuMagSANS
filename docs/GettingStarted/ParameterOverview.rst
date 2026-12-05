@@ -75,6 +75,9 @@ NuMagSANS separates local object data from optional assembly metadata:
    * - ``NucData``
      - Local nuclear scattering-length-density data of one or more objects.
      - ``NucData/Object_1/n_1.csv``, ``NucData/Object_2/n_1.csv``, ...
+   * - ``Xray_SLD``
+     - Local X-ray scattering lengths of one or more objects.
+     - ``Xray_SLD/Object_1/xray_1.dat``, ``Xray_SLD/Object_2/xray_1.dat``, ...
    * - ``StructData``
      - Object-center translations. One row per object with ``x y z``.
      - ``StructData.csv``
@@ -85,7 +88,7 @@ NuMagSANS separates local object data from optional assembly metadata:
 
 This separation allows several system types to be represented with the same
 backend: fully materialized micromagnetic or atomistic datasets can be imported
-directly through ``MagData`` and/or ``NucData``, while object-based assemblies
+directly through the relevant local data layers, while object-based assemblies
 can additionally use ``StructData`` and ``RotData`` to translate and rotate
 local object data without rewriting the object files.
 
@@ -159,6 +162,41 @@ How to set in the ``write_config`` function of the Python interface:
        MagData_activate=1,
    )
 
+.. _parameter-xray-sld:
+
+Xray_SLD_Path and Xray_SLD_activate
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``Xray_SLD_Path`` points to the root of the X-ray data directory and defaults
+to an empty string. Set ``Xray_SLD_activate=1`` to enable the input, which is
+disabled by default. Each numbered object folder contains one numbered file
+per dataset, for example ``RealSpaceData/Xray_SLD/Object_1/xray_1.dat``.
+
+The files contain headerless, whitespace-separated rows in the order
+``x y z b_xray_fm``. The fourth column is a signed real X-ray scattering
+length per point in femtometres. For a voxel with SLD contrast
+:math:`\Delta\rho_X`, use the integrated contrast
+:math:`b_X = \Delta\rho_X\Delta V` converted to femtometres.
+
+On import, NuMagSANS applies ``XYZ_Unit_Factor`` to convert the coordinates
+to nanometres. For each object, it subtracts the arithmetic mean of the
+converted positions from every point. Each point contributes equally to
+that mean. With ``Xray_SLD_ReplicationImport=1``, NuMagSANS centers the
+single template before generating ``Xray_SLD_NumberOfReplications`` objects.
+
+NuMagSANS centers the X-ray, nuclear, and magnetic point lists independently.
+For an assembly, ``StructData`` gives the positions of those centers.
+When ``RotData`` is active, it rotates each centered point cloud before placement.
+
+.. code-block:: python
+
+   sim.write_config(
+       ...,
+       Xray_SLD_Path="RealSpaceData/Xray_SLD",
+       Xray_SLD_activate=1,
+       enable_outputs=["SAXS_1D", "SAXS_2D"],
+   )
+
 .. _parameter-structdatafilename:
 
 StructDataFilename
@@ -220,9 +258,9 @@ Supported Data-Layer Combinations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The atomistic backend supports pure magnetic, pure nuclear, and combined
-nuclear-magnetic calculations. Each of these can be evaluated without assembly
-metadata, with ``StructData``, with ``RotData``, or with both ``StructData`` and
-``RotData``.
+nuclear-magnetic SANS calculations. SAXS can run alone or alongside any of
+these SANS calculations. Each combination supports ``StructData``,
+``RotData``, or both as optional assembly metadata.
 
 The main combinations are:
 
@@ -237,6 +275,8 @@ The main combinations are:
      - Pure nuclear scattering from local real-space data.
    * - ``MagData + NucData``
      - Combined nuclear-magnetic scattering from local real-space data.
+   * - ``Xray_SLD``
+     - SAXS from local X-ray scattering lengths.
    * - ``... + StructData``
      - Local objects are translated by object-center positions.
    * - ``... + RotData``

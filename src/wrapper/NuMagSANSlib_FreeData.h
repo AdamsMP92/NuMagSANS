@@ -22,11 +22,13 @@ inline void FreeDataMulti(InputFileData* InputData, MagnetizationData* MagData, 
         free_RotationData(RotData, RotData_gpu);
     }
 
-    // free scattering data
-    free_ScatteringData(SANSData, SANSData_gpu);
+    if (InputData->NucData_activate_flag || InputData->MagData_activate_flag) {
+        // free scattering data
+        free_ScatteringData(SANSData, SANSData_gpu);
 
-    // free spectral data
-    free_SpectralData(SpecData, SpecData_gpu);
+        // free spectral data
+        free_SpectralData(SpecData, SpecData_gpu);
+    }
 }
 
 inline void FreeData(InputFileData* InputData, NuMagSANSData* Data) {
@@ -34,4 +36,9 @@ inline void FreeData(InputFileData* InputData, NuMagSANSData* Data) {
     FreeDataMulti(InputData, &Data->MagData, &Data->MagData_gpu, &Data->NucData, &Data->NucData_gpu, &Data->StructData,
                   &Data->StructData_gpu, &Data->RotData, &Data->RotData_gpu, &Data->SANSData, &Data->SANSData_gpu,
                   &Data->SpecData, &Data->SpecData_gpu);
+
+    if (InputData->Xray_SLD_activate_flag) {
+        free_XraySLDData(&Data->XrayData, &Data->XrayData_gpu);
+        free_SAXSData(&Data->SaxsData, &Data->SaxsData_gpu);
+    }
 }

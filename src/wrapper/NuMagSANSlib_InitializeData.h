@@ -42,26 +42,38 @@ inline void InitializeDataMulti(InputFileData* InputData, NucDataProperties* Nuc
         CheckCUDALastError("initialize rotation data");
     }
 
-    // initialize scattering data #############################################################
-    init_ScatteringData(InputData, SANSData, SANSData_gpu);
-    CheckCUDALastError("initialize scattering data");
+    if (InputData->NucData_activate_flag || InputData->MagData_activate_flag) {
+        // initialize scattering data #########################################################
+        init_ScatteringData(InputData, SANSData, SANSData_gpu);
+        CheckCUDALastError("initialize scattering data");
 
-    // initialize spectral data ###############################################################
-    init_SpectralData(InputData, SANSData, SpecData, SpecData_gpu);
-    CheckCUDALastError("initialize spectral data");
+        // initialize spectral data ###########################################################
+        init_SpectralData(InputData, SANSData, SpecData, SpecData_gpu);
+        CheckCUDALastError("initialize spectral data");
 
-    // initialize scaling factors
-    init_ScalingFactors(ScalFactors, InputData, MagData, NucData, SANSData);
+        // initialize scaling factors
+        init_ScalingFactors(ScalFactors, InputData, MagData, NucData, SANSData);
+    }
 }
 
 inline void InitializeData(InputFileData* InputData, NucDataProperties* NucDataProp, MagDataProperties* MagDataProp,
-                           StructDataProperties* StructDataProp, RotDataProperties* RotDataProp, NuMagSANSData* Data,
-                           int Data_File_Index) {
+                           XraySLDDataProperties* XrayDataProp, StructDataProperties* StructDataProp,
+                           RotDataProperties* RotDataProp, NuMagSANSData* Data, int Data_File_Index) {
 
     InitializeDataMulti(InputData, NucDataProp, MagDataProp, StructDataProp, RotDataProp, &Data->NucData,
                         &Data->NucData_gpu, &Data->MagData, &Data->MagData_gpu, &Data->StructData,
                         &Data->StructData_gpu, &Data->RotData, &Data->RotData_gpu, &Data->SANSData, &Data->SANSData_gpu,
                         &Data->SpecData, &Data->SpecData_gpu, &Data->ScalFactors, Data_File_Index);
+
+    if (InputData->Xray_SLD_activate_flag) {
+        init_XraySLDData(&Data->XrayData, &Data->XrayData_gpu, XrayDataProp, InputData, Data_File_Index);
+        CheckCUDALastError("initialize XraySLDData");
+
+        init_SAXSData(InputData, &Data->SaxsData, &Data->SaxsData_gpu);
+        CheckCUDALastError("initialize SAXS data");
+
+        init_SAXSScalingFactors(&Data->SaxsScalFactors, InputData, &Data->XrayData, &Data->SaxsData);
+    }
 }
 
 inline void ResetSANSOutputData(InputFileData* InputData, NuMagSANSData* Data) {
@@ -75,4 +87,13 @@ inline void ResetSANSOutputData(InputFileData* InputData, NuMagSANSData* Data) {
     init_ScalingFactors(&Data->ScalFactors, InputData, &Data->MagData, &Data->NucData, &Data->SANSData);
 
     CheckCUDALastError("reset SANS output data");
+}
+
+inline void ResetSAXSOutputData(InputFileData* InputData, NuMagSANSData* Data) {
+
+    free_SAXSData(&Data->SaxsData, &Data->SaxsData_gpu);
+    init_SAXSData(InputData, &Data->SaxsData, &Data->SaxsData_gpu);
+    init_SAXSScalingFactors(&Data->SaxsScalFactors, InputData, &Data->XrayData, &Data->SaxsData);
+
+    CheckCUDALastError("reset SAXS output data");
 }

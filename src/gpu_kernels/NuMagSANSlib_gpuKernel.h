@@ -37,18 +37,30 @@
 #include "AtomisticMagSANS_DiluteKernel.h"
 #include "AtomisticNucSANS_DiluteKernel.h"
 #include "AtomisticNuMagSANS_DiluteKernel.h"
+#include "AtomisticSAXS_DiluteKernel.h"
+#include "AtomisticNucSAS_DiluteKernel.h"
+#include "AtomisticNuMagSAS_DiluteKernel.h"
 
 #include "AtomisticMagSANS_StructKernel.h"
 #include "AtomisticNucSANS_StructKernel.h"
 #include "AtomisticNuMagSANS_StructKernel.h"
+#include "AtomisticSAXS_StructKernel.h"
+#include "AtomisticNucSAS_StructKernel.h"
+#include "AtomisticNuMagSAS_StructKernel.h"
 
 #include "AtomisticMagSANS_RotDiluteKernel.h"
 #include "AtomisticNucSANS_RotDiluteKernel.h"
 #include "AtomisticNuMagSANS_RotDiluteKernel.h"
+#include "AtomisticSAXS_RotDiluteKernel.h"
+#include "AtomisticNucSAS_RotDiluteKernel.h"
+#include "AtomisticNuMagSAS_RotDiluteKernel.h"
 
 #include "AtomisticMagSANS_StructRotKernel.h"
 #include "AtomisticNucSANS_StructRotKernel.h"
 #include "AtomisticNuMagSANS_StructRotKernel.h"
+#include "AtomisticSAXS_StructRotKernel.h"
+#include "AtomisticNucSAS_StructRotKernel.h"
+#include "AtomisticNuMagSAS_StructRotKernel.h"
 
 // ============================================================================
 // GPU Kernel: compute angular spectra from 2D scattering data
@@ -332,6 +344,74 @@ __global__ void CorrelationFunction_2D(ScatteringData SANSData) {
             SANSData.Corr_NucMag_2D[i] += v * SANSData.S_NucMag_2D[k] * c;
             SANSData.Corr_Mag_2D_polarized[i] += v * SANSData.S_Mag_2D_polarized[k] * c;
             SANSData.Corr_Mag_2D_chiral[i] += v * SANSData.S_Mag_2D_chiral[k] * c;
+        }
+    }
+}
+
+__global__ void AzimuthalAverageSAXS(SAXSData SaxsData) {
+
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    unsigned int N_theta = *SaxsData.N_theta;
+    unsigned int N_q = *SaxsData.N_q;
+    float dtheta = *SaxsData.dtheta;
+
+    if (i < N_q) {
+        for (int j = 0; j < N_theta - 1; j++) {
+            SaxsData.I_SAXS_1D[i] += SaxsData.I_SAXS_2D[j + i * N_theta] + SaxsData.I_SAXS_2D[j + i * N_theta + 1];
+        }
+
+        SaxsData.I_SAXS_1D[i] = SaxsData.I_SAXS_1D[i] / (4.0 * M_PI) * dtheta;
+    }
+}
+
+__global__ void DistributionFunctionsSAXS(SAXSData SaxsData) {
+
+    // spherical hankel transform using a trapezoidal integration rule
+
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    unsigned int N_r = *SaxsData.N_r;
+    unsigned int N_q = *SaxsData.N_q;
+    float dq = *SaxsData.dq;
+    float qr1 = 0.0f;
+    float qr2 = 0.0f;
+    bool b1 = false;
+    bool b2 = false;
+    float s1 = 0.0f;
+    float s2 = 0.0f;
+
+    if (i < N_r) {
+        for (int j = 0; j < N_q - 1; j++) {
+
+            qr1 = SaxsData.q_1D[j] * SaxsData.r_1D[i];
+            b1 = (qr1 == 0.0f);
+            s1 = (sinf(qr1) / (qr1 + (float)b1) + (float)b1) * powf(SaxsData.q_1D[j], 2);
+
+            qr2 = SaxsData.q_1D[j + 1] * SaxsData.r_1D[i];
+            b2 = (qr2 == 0.0f);
+            s2 = (sinf(qr2) / (qr2 + (float)b2) + (float)b2) * powf(SaxsData.q_1D[j + 1], 2);
+
+            SaxsData.c_SAXS[i] += SaxsData.I_SAXS_1D[j] * s1 + SaxsData.I_SAXS_1D[j + 1] * s2;
+        }
+
+        SaxsData.c_SAXS[i] = SaxsData.c_SAXS[i] / 2.0 * dq;
+        SaxsData.p_SAXS[i] = SaxsData.c_SAXS[i] * powf(SaxsData.r_1D[i], 2);
+    }
+}
+
+__global__ void CorrelationFunction_2D_SAXS(SAXSData SaxsData) {
+    int i = blockIdx.x * blockDim.x + threadIdx.x;
+
+    int L_fourier = (*SaxsData.N_q) * (*SaxsData.N_theta);
+    float v = 1.0 / ((float)L_fourier);
+    int L_real = (*SaxsData.N_r) * (*SaxsData.N_alpha);
+    float c = 0.0f;
+
+    if (i < L_real) {
+        for (int k = 0; k < L_fourier; k++) {
+            c = cosf(SaxsData.qy_2D[k] * SaxsData.ry_2D[i] + SaxsData.qz_2D[k] * SaxsData.rz_2D[i]);
+            SaxsData.Corr_SAXS_2D[i] += v * SaxsData.I_SAXS_2D[k] * c;
         }
     }
 }

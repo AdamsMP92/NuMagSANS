@@ -52,7 +52,6 @@ html_extra_path = ["../tutorials"]
 html_css_files = ["css/custom.css"]  # ← WICHTIG!
 
 html_logo = "_static/NuMagSANScut.png"
-html_favicon = "_static/favicon.png"
 
 html_show_sourcelink = False
 html_sourcelink_suffix = ""

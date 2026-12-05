@@ -1,0 +1,29 @@
+name: CPU tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  cpu-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Configure CPU build
+        run: cmake -S cpu -B build-cpu -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+      - name: Build CPU executable
+        run: cmake --build build-cpu --parallel 2
+
+      - name: Run CPU tests
+        working-directory: build-cpu
+        run: ctest --output-on-failure --parallel 2 --no-tests=error

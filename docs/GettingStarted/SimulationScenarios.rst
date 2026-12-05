@@ -129,7 +129,7 @@ For atomistic systems, the coordinates are commonly given in nanometers and
 the atomic magnetic moments in units of the Bohr magneton. The relevant minimal
 configuration is:
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    NucData_activate = 0;
@@ -167,7 +167,7 @@ so on.
 The file format is the same as in Scenario 1. The selected file index is
 controlled by ``User_Selection`` or by ``Loop_Modus``.
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    MagDataPath = RealSpaceData/MagData;
@@ -176,7 +176,7 @@ controlled by ``User_Selection`` or by ``Loop_Modus``.
 
 Alternatively, a consecutive range can be selected through the loop settings:
 
-.. code-block:: conf
+.. code-block:: text
 
    Loop_Modus = 1;
    Loop_From = 1;
@@ -241,7 +241,7 @@ contrast value:
 
 For a combined nuclear-magnetic calculation, both data layers are activated:
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    NucData_activate = 1;
@@ -281,7 +281,7 @@ contains the center translation of one local object:
 The row order follows the object-folder order. For the example above, row 1
 belongs to ``Object_1`` and row 2 belongs to ``Object_2``.
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    StructData_activate = 1;
@@ -323,7 +323,7 @@ which preserves the historical interpretation
 ``RotDataConvention = xyz`` defines
 :math:`R = R_x(\mathrm{angle}_1)R_y(\mathrm{angle}_2)R_z(\mathrm{angle}_3)`.
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    RotData_activate = 1;
@@ -358,7 +358,7 @@ Both metadata files must contain one row per local object, and the row order
 must be consistent between them. This scenario is the standard organization
 for an explicitly materialized assembly of local objects.
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    StructData_activate = 1;
@@ -402,7 +402,7 @@ single-file ``StructData.csv`` case, and each ``RotData_#.csv`` file follows
 the same row convention as the single-file ``RotData.csv`` case. The active
 files can be selected explicitly:
 
-.. code-block:: conf
+.. code-block:: text
 
    StructData_activate = 1;
    StructDataLoop = 1;
@@ -415,7 +415,7 @@ files can be selected explicitly:
 
 or through a consecutive loop range:
 
-.. code-block:: conf
+.. code-block:: text
 
    StructDataLoop = 1;
    StructDataLoop_From = 1;
@@ -479,7 +479,7 @@ For magnetic data, the input may contain only one physical object:
 
 The corresponding configuration is:
 
-.. code-block:: conf
+.. code-block:: text
 
    MagData_activate = 1;
    MagData_ReplicationImport = 1;
@@ -493,7 +493,7 @@ match the number of replications.
 
 The same mechanism is available for nuclear data through:
 
-.. code-block:: conf
+.. code-block:: text
 
    NucData_activate = 1;
    NucData_ReplicationImport = 1;

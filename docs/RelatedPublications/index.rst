@@ -1,13 +1,3 @@
-
-.. toctree::
-   :maxdepth: 2
-   :hidden:
-
-   Home <index>
-   Getting Started <GettingStarted/index>
-   Examples <examples/index>
-   Related Publications <RelatedPublications/index>
-
 Related Publications
 --------------------
 
