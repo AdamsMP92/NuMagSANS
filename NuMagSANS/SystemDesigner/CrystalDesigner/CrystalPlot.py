@@ -1,6 +1,4 @@
-import matplotlib.pyplot as plt
 import numpy as np
-import pyvista as pv
 
 
 def set_equal_aspect_3d(ax, x, y, z):
@@ -54,11 +52,13 @@ def scatter_plot_crystal(crystal, title):
     """Plot crystal positions with individual colors for each atom type."""
     import pyvista as pv
 
-    positions = np.column_stack((
-        crystal["x"],
-        crystal["y"],
-        crystal["z"],
-    ))
+    positions = np.column_stack(
+        (
+            crystal["x"],
+            crystal["y"],
+            crystal["z"],
+        )
+    )
 
     atomtypes = np.asarray(crystal["atomtype"])
 
