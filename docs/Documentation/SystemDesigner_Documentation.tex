@@ -52,8 +52,8 @@ Layer & Responsibility \\
 CrystalDesigner & Build and operate on local crystal structures. \\
 AssemblyBaseDesigner & Sample template parameters and materialize local objects. \\
 AssemblyBaseStructurizer & Planned: create global object arrangements. \\
-AssemblyBaseMagnetizer & Planned/in progress: attach local magnetic vector fields. \\
-AssemblyBaseNucleizer & Planned: attach local nuclear SLD fields. \\
+AssemblyBase\_Magnetization\_Setter & Planned/in progress: attach local magnetic vector fields. \\
+AssemblyBase\_NuclearSANS\_SLD\_Setter & Planned: attach local nuclear SLD fields. \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -80,7 +80,7 @@ SystemDesigner/
         AssemblyBasePlot.py
         Example1.py
 
-    AssemblyBaseMagnetizer/
+    AssemblyBase_Magnetization_Setter/
         MagnetizationBase.py
         MagnetizationBaseTemplates.py
         VectorFieldModels/
@@ -91,7 +91,7 @@ SystemDesigner/
         __init__.py
 
     AssemblyBaseStructurizer/
-    AssemblyBaseNucleizer/
+    AssemblyBase_NuclearSANS_SLD_Setter/
 \end{lstlisting}
 
 \section{CrystalDesigner}
@@ -331,18 +331,18 @@ expected density is overlaid automatically for:
     \item constant values
 \end{itemize}
 
-\section{AssemblyBaseMagnetizer}
+\section{AssemblyBase\_Magnetization\_Setter}
 
 \subsection{Current State}
 
 The magnetizer branch is in preparation. Implemented components are:
 
 \begin{lstlisting}
-SystemDesigner/AssemblyBaseMagnetizer/MagnetizationBase.py
-SystemDesigner/AssemblyBaseMagnetizer/MagnetizationBaseTemplates.py
-SystemDesigner/AssemblyBaseMagnetizer/VectorFieldModels/SphericalVectorFieldLib.py
-SystemDesigner/AssemblyBaseMagnetizer/VectorFieldModels/OperatorKernelVectorFieldLib.py
-SystemDesigner/AssemblyBaseMagnetizer/VectorFieldRegistry.py
+SystemDesigner/AssemblyBase_Magnetization_Setter/MagnetizationBase.py
+SystemDesigner/AssemblyBase_Magnetization_Setter/MagnetizationBaseTemplates.py
+SystemDesigner/AssemblyBase_Magnetization_Setter/VectorFieldModels/SphericalVectorFieldLib.py
+SystemDesigner/AssemblyBase_Magnetization_Setter/VectorFieldModels/OperatorKernelVectorFieldLib.py
+SystemDesigner/AssemblyBase_Magnetization_Setter/VectorFieldRegistry.py
 \end{lstlisting}
 
 The magnetizer is intended to operate on local object coordinates only. It
@@ -557,7 +557,7 @@ RealSpaceData/
 This file may later contain global object centers, rotations, and object
 indices. It should not modify the local object data.
 
-\subsection{AssemblyBaseMagnetizer}
+\subsection{AssemblyBase\_Magnetization\_Setter}
 
 The magnetizer should generate local magnetic data:
 
@@ -575,7 +575,7 @@ with rows of the form:
 x,y,z,mx,my,mz
 \end{lstlisting}
 
-\subsection{AssemblyBaseNucleizer}
+\subsection{AssemblyBase\_NuclearSANS\_SLD\_Setter}
 
 The nucleizer should generate local nuclear SLD data without modifying the
 local object geometry.

@@ -3,7 +3,7 @@
 __all__ = [
     "AssemblyAnalyzer",
     "AssemblyBaseDesigner",
-    "AssemblyBaseMagnetizer",
+    "AssemblyBase_Magnetization_Setter",
     "AssemblyBaseOrchestrator",
     "CrystalDesigner",
     "Workflows",

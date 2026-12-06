@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from ..AssemblyBase_Magnetization_Setter.VectorFieldRegistry import evaluate_vector_field
 from ..AssemblyBaseDesigner.AssemblyBaseTemplates import write_monodisperse_spherical_nanoparticle_base
-from ..AssemblyBaseMagnetizer.VectorFieldRegistry import evaluate_vector_field
 from ..AssemblyBaseOrchestrator import sobol_zyz_rotations, write_rotdata_loop
 
 

@@ -5,18 +5,18 @@ They keep frequently used system-building recipes compact while still exposing
 the physically relevant parameters at the function boundary.
 """
 
+from ..AssemblyBase_Magnetization_Setter.AssemblyBaseMagnetizer import (
+    write_spherical_magnetization_data,
+)
+from ..AssemblyBase_Magnetization_Setter.MagnetizationBaseTemplates import (
+    spherical_vortex_magnetization_base,
+)
 from ..AssemblyBaseDesigner.AssemblyBaseAnalyzer import (
     analyze_assembly_base_dataset,
     write_parameter_table,
 )
 from ..AssemblyBaseDesigner.AssemblyBaseTemplates import (
     write_monodisperse_spherical_nanoparticle_base,
-)
-from ..AssemblyBaseMagnetizer.AssemblyBaseMagnetizer import (
-    write_spherical_magnetization_data,
-)
-from ..AssemblyBaseMagnetizer.MagnetizationBaseTemplates import (
-    spherical_vortex_magnetization_base,
 )
 
 
