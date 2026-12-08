@@ -9,7 +9,12 @@ from .CrystalOperator import (
     rotation_matrix_zyz,
 )
 from .CrystalRepeater import CrystalRepeater, crystal_repeater
-from .CrystalTemplates import get_crystal_template, sc_cylinder_crystal, sc_sphere_crystal
+from .CrystalTemplates import (
+    get_crystal_template,
+    sc_cylinder_crystal,
+    sc_sphere_crystal,
+    sc_spherical_shell_crystal,
+)
 
 __all__ = [
     "CrystalRepeater",
@@ -23,4 +28,5 @@ __all__ = [
     "rotation_matrix_zyz",
     "sc_cylinder_crystal",
     "sc_sphere_crystal",
+    "sc_spherical_shell_crystal",
 ]

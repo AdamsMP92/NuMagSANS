@@ -16,6 +16,7 @@ from .AssemblyBaseAnalyzer import (
 from .AssemblyBaseTemplates import (
     write_gaussian_spherical_nanoparticle_base,
     write_monodisperse_spherical_nanoparticle_base,
+    write_sars_cov2_model_base,
     write_spinel_sphere_base,
 )
 from .AssemblyBaseWriter import write_assembly_base_objects
@@ -33,5 +34,6 @@ __all__ = [
     "write_gaussian_spherical_nanoparticle_base",
     "write_monodisperse_spherical_nanoparticle_base",
     "write_parameter_table",
+    "write_sars_cov2_model_base",
     "write_spinel_sphere_base",
 ]

@@ -1,3 +1,5 @@
+from itertools import cycle
+
 import numpy as np
 
 
@@ -48,36 +50,45 @@ def _atomtype_label(crystal):
     return "mixed atom types"
 
 
-def scatter_plot_crystal(crystal, title):
-    """Plot crystal positions with individual colors for each atom type."""
+def scatter_plot_crystal(crystal, title, *, clip=False, clip_origin=None):
+    """Plot crystal positions by atom type with an optional clipping plane.
+
+    With ``clip=True``, a supplied ``clip_origin`` sets the starting plane
+    origin and aligns the initial view with the clipping axis.
+    """
     import pyvista as pv
+    from pyvista.plotting.colors import get_default_cycler
 
-    positions = np.column_stack(
-        (
-            crystal["x"],
-            crystal["y"],
-            crystal["z"],
-        )
-    )
+    positions = np.column_stack((crystal["x"], crystal["y"], crystal["z"]))
+    labels = np.asarray(crystal["atomtype"])
+    atomtypes, type_indices = np.unique(labels, return_inverse=True)
+    palette = get_default_cycler().by_key()["color"]
+    legend = [[str(atomtype), color] for atomtype, color in zip(atomtypes, cycle(palette))]
+    rgb = np.asarray([pv.Color(color).int_rgb for _, color in legend], dtype=np.uint8)
 
-    atomtypes = np.asarray(crystal["atomtype"])
+    cloud = pv.PolyData(positions)
+    cloud.point_data["atomtype"] = labels.astype(str)
+    cloud.point_data["atomtype_rgb"] = rgb[type_indices]
 
     plotter = pv.Plotter()
-    plotter.set_color_cycler("default")
-
-    for atomtype in np.unique(atomtypes):
-        mask = atomtypes == atomtype
-
-        plotter.add_points(
-            positions[mask],
-            render_points_as_spheres=True,
-            point_size=10,
-            label=str(atomtype),
-        )
+    point_style = {
+        "style": "points",
+        "scalars": "atomtype_rgb",
+        "rgb": True,
+        "render_points_as_spheres": True,
+        "point_size": 10,
+        "show_scalar_bar": False,
+    }
+    if clip:
+        plotter.add_mesh_clip_plane(cloud, normal="x", invert=True, origin=clip_origin, **point_style)
+        if clip_origin is not None:
+            plotter.view_yz(render=False)
+    else:
+        plotter.add_mesh(cloud, **point_style)
 
     plotter.add_title(title)
     plotter.add_axes()
-    plotter.add_legend()
-    plotter.show_grid()
+    plotter.add_legend(legend)
+    plotter.show_grid(bounds=cloud.bounds)
     plotter.enable_parallel_projection()
     plotter.show()
