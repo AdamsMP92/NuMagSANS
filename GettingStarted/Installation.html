@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -36,10 +36,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=b457a862" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -451,7 +451,7 @@
                   
   <section id="detailled-installation">
 <h1>Detailled Installation<a class="headerlink" href="#detailled-installation" title="Link to this heading">#</a></h1>
-<p>NuMagSANS requires a working CUDA toolchain and a C++17-compatible compiler.</p>
+<p>The CUDA backend requires a working CUDA toolchain and a C++17-compatible compiler.</p>
 <p>This section provides a quick system check followed by build and Python installation steps.</p>
 <section id="test-your-system">
 <h2>Test Your System<a class="headerlink" href="#test-your-system" title="Link to this heading">#</a></h2>
@@ -570,8 +570,30 @@
 </section>
 <section id="python-interface-installation">
 <h2>Python Interface Installation<a class="headerlink" href="#python-interface-installation" title="Link to this heading">#</a></h2>
-<p>NuMagSANS provides a Python interface for configuration and execution.
-It is strongly recommended to install it inside a virtual environment.</p>
+<p>NuMagSANS provides a Python interface for configuration and execution.</p>
+<section id="optional-pixi-workflow">
+<h3>Optional Pixi Workflow<a class="headerlink" href="#optional-pixi-workflow" title="Link to this heading">#</a></h3>
+<p>Pixi provides a locked Python 3.12 environment for Apple Silicon macOS and
+x86-64 Linux. After <a class="reference external" href="https://pixi.prefix.dev/latest/installation/">installing Pixi</a>,
+run these commands from the repository root to install the editable package
+and verify the import.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>install<span class="w"> </span>--locked
+pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from NuMagSANS import NuMagSANS"</span>
+</pre></div>
+</div>
+<p>To use PyVista in tutorial scripts, run them with
+<code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">--locked</span> <span class="pre">-e</span> <span class="pre">tutorials</span> <span class="pre">python</span></code>. The first run installs the tutorial
+environment. The test and documentation tasks also install their environments
+on first use.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span><span class="nb">test</span>
+pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>docs
+</pre></div>
+</div>
+<p>The documentation task runs Doxygen and Sphinx and writes the HTML site to
+<code class="docutils literal notranslate"><span class="pre">docs/_build/html</span></code>. SANS calculations also require a CMake-built executable.
+For the CPU backend, follow <code class="docutils literal notranslate"><span class="pre">cpu/README.rst</span></code> and select <code class="docutils literal notranslate"><span class="pre">backend=&quot;cpu&quot;</span></code> when
+constructing <code class="docutils literal notranslate"><span class="pre">NuMagSANS</span></code>.</p>
+</section>
 <section id="create-a-virtual-environment">
 <h3>Create a Virtual Environment<a class="headerlink" href="#create-a-virtual-environment" title="Link to this heading">#</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
@@ -723,6 +745,7 @@ This ensures deterministic behaviour independent of the current working director
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-numagsans">Build NuMagSANS</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-interface-installation">Python Interface Installation</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-pixi-workflow">Optional Pixi Workflow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-virtual-environment">Create a Virtual Environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-numagsans-editable-mode">Install NuMagSANS (Editable Mode)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-tutorial-dependencies">Install the Tutorial Dependencies</a></li>
@@ -751,8 +774,8 @@ This ensures deterministic behaviour independent of the current working director
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -785,7 +808,7 @@ This ensures deterministic behaviour independent of the current working director
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
