@@ -128,3 +128,32 @@ We assume that you are logged in on an MPSD cluster login node.
    python NuMagSANSrun.py
    cd ../example2_hdf5
    python NuMagSANSrun.py
+
+
+
+Alternative: Pixi environment
+-----------------------------
+
+Instead of a venv, the Python side can be set up with Pixi (version 0.68 or
+newer; check with ``pixi --version``, update with ``pixi self-update``):
+
+.. code-block:: bash
+
+   pixi install --locked
+   pixi run --locked python examples/example1/NuMagSANSrun.py
+
+Use ``-e tutorials`` for PyVista plots, ``pixi run --locked test`` for the test
+suite and ``pixi run --locked docs`` to build the documentation.
+
+Machines without a GPU
+----------------------
+
+Build the CPU backend as described in ``cpu/README.rst`` and pass
+``backend="cpu"`` to ``NuMagSANS``.
+
+Troubleshooting
+---------------
+
+If compilation fails with ``No space left on device``, ``/tmp`` is full on a
+shared system. Use a private directory instead:
+``mkdir -p $HOME/tmp && export TMPDIR=$HOME/tmp``.
