@@ -1,7 +1,7 @@
 Detailled Installation
 ======================
 
-The CUDA backend requires a working CUDA toolchain and a C++17-compatible compiler.
+NuMagSANS requires a working CUDA toolchain and a C++17-compatible compiler.
 
 This section provides a quick system check followed by build and Python installation steps.
 
@@ -165,34 +165,7 @@ Python Interface Installation
 -----------------------------
 
 NuMagSANS provides a Python interface for configuration and execution.
-
-Optional Pixi Workflow
-^^^^^^^^^^^^^^^^^^^^^^
-
-Pixi provides a locked Python 3.12 environment for Apple Silicon macOS and
-x86-64 Linux. After `installing Pixi <https://pixi.prefix.dev/latest/installation/>`_,
-run these commands from the repository root to install the editable package
-and verify the import.
-
-.. code-block:: bash
-
-   pixi install --locked
-   pixi run --locked python -c "from NuMagSANS import NuMagSANS"
-
-To use PyVista in tutorial scripts, run them with
-``pixi run --locked -e tutorials python``. The first run installs the tutorial
-environment. The test and documentation tasks also install their environments
-on first use.
-
-.. code-block:: bash
-
-   pixi run --locked test
-   pixi run --locked docs
-
-The documentation task runs Doxygen and Sphinx and writes the HTML site to
-``docs/_build/html``. SANS calculations also require a CMake-built executable.
-For the CPU backend, follow ``cpu/README.rst`` and select ``backend="cpu"`` when
-constructing ``NuMagSANS``.
+It is strongly recommended to install it inside a virtual environment.
 
 
 Create a Virtual Environment

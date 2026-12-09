@@ -451,7 +451,7 @@
                   
   <section id="detailled-installation">
 <h1>Detailled Installation<a class="headerlink" href="#detailled-installation" title="Link to this heading">#</a></h1>
-<p>The CUDA backend requires a working CUDA toolchain and a C++17-compatible compiler.</p>
+<p>NuMagSANS requires a working CUDA toolchain and a C++17-compatible compiler.</p>
 <p>This section provides a quick system check followed by build and Python installation steps.</p>
 <section id="test-your-system">
 <h2>Test Your System<a class="headerlink" href="#test-your-system" title="Link to this heading">#</a></h2>
@@ -570,30 +570,8 @@
 </section>
 <section id="python-interface-installation">
 <h2>Python Interface Installation<a class="headerlink" href="#python-interface-installation" title="Link to this heading">#</a></h2>
-<p>NuMagSANS provides a Python interface for configuration and execution.</p>
-<section id="optional-pixi-workflow">
-<h3>Optional Pixi Workflow<a class="headerlink" href="#optional-pixi-workflow" title="Link to this heading">#</a></h3>
-<p>Pixi provides a locked Python 3.12 environment for Apple Silicon macOS and
-x86-64 Linux. After <a class="reference external" href="https://pixi.prefix.dev/latest/installation/">installing Pixi</a>,
-run these commands from the repository root to install the editable package
-and verify the import.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>install<span class="w"> </span>--locked
-pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from NuMagSANS import NuMagSANS"</span>
-</pre></div>
-</div>
-<p>To use PyVista in tutorial scripts, run them with
-<code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">--locked</span> <span class="pre">-e</span> <span class="pre">tutorials</span> <span class="pre">python</span></code>. The first run installs the tutorial
-environment. The test and documentation tasks also install their environments
-on first use.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span><span class="nb">test</span>
-pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>docs
-</pre></div>
-</div>
-<p>The documentation task runs Doxygen and Sphinx and writes the HTML site to
-<code class="docutils literal notranslate"><span class="pre">docs/_build/html</span></code>. SANS calculations also require a CMake-built executable.
-For the CPU backend, follow <code class="docutils literal notranslate"><span class="pre">cpu/README.rst</span></code> and select <code class="docutils literal notranslate"><span class="pre">backend=&quot;cpu&quot;</span></code> when
-constructing <code class="docutils literal notranslate"><span class="pre">NuMagSANS</span></code>.</p>
-</section>
+<p>NuMagSANS provides a Python interface for configuration and execution.
+It is strongly recommended to install it inside a virtual environment.</p>
 <section id="create-a-virtual-environment">
 <h3>Create a Virtual Environment<a class="headerlink" href="#create-a-virtual-environment" title="Link to this heading">#</a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
@@ -745,7 +723,6 @@ This ensures deterministic behaviour independent of the current working director
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-numagsans">Build NuMagSANS</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-interface-installation">Python Interface Installation</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-pixi-workflow">Optional Pixi Workflow</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-a-virtual-environment">Create a Virtual Environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-numagsans-editable-mode">Install NuMagSANS (Editable Mode)</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-tutorial-dependencies">Install the Tutorial Dependencies</a></li>
