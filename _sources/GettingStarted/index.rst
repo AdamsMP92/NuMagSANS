@@ -6,7 +6,6 @@ Getting Started
 
    Quickstart
    AIAssistedSimulations
-   Installation
    ParameterOverview
    QM_scattering_theory
    SimulationScenarios
