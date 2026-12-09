@@ -570,6 +570,28 @@ python<span class="w"> </span>NuMagSANSrun.py
 </div>
 </section>
 </section>
+<section id="alternative-pixi-environment">
+<h2>Alternative: Pixi environment<a class="headerlink" href="#alternative-pixi-environment" title="Link to this heading">#</a></h2>
+<p>Instead of a venv, the Python side can be set up with Pixi (version 0.68 or
+newer; check with <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">--version</span></code>, update with <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">self-update</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>install<span class="w"> </span>--locked
+pixi<span class="w"> </span>run<span class="w"> </span>--locked<span class="w"> </span>python<span class="w"> </span>examples/example1/NuMagSANSrun.py
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">tutorials</span></code> for PyVista plots, <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">--locked</span> <span class="pre">test</span></code> for the test
+suite and <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">--locked</span> <span class="pre">docs</span></code> to build the documentation.</p>
+</section>
+<section id="machines-without-a-gpu">
+<h2>Machines without a GPU<a class="headerlink" href="#machines-without-a-gpu" title="Link to this heading">#</a></h2>
+<p>Build the CPU backend as described in <code class="docutils literal notranslate"><span class="pre">cpu/README.rst</span></code> and pass
+<code class="docutils literal notranslate"><span class="pre">backend=&quot;cpu&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">NuMagSANS</span></code>.</p>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h2>
+<p>If compilation fails with <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">space</span> <span class="pre">left</span> <span class="pre">on</span> <span class="pre">device</span></code>, <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> is full on a
+shared system. Use a private directory instead:
+<code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">-p</span> <span class="pre">$HOME/tmp</span> <span class="pre">&amp;&amp;</span> <span class="pre">export</span> <span class="pre">TMPDIR=$HOME/tmp</span></code>.</p>
+</section>
 </section>
 
 
@@ -624,6 +646,9 @@ python<span class="w"> </span>NuMagSANSrun.py
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-mpsd-hpc-hamburg">Example: MPSD HPC (Hamburg)</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-pixi-environment">Alternative: Pixi environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machines-without-a-gpu">Machines without a GPU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
 </ul>
   </nav></div>
 
