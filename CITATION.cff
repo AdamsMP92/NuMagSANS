@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: NuMagSANS
+message: >-
+  If you use NuMagSANS, please cite the Zenodo release used in your work
+  and the associated journal article.
+type: software
+authors:
+  - family-names: Adams
+    given-names: Michael Philipp
+    orcid: https://orcid.org/0000-0001-9269-8087
+    affiliation: Max Planck Institute for the Structure and Dynamics of Matter
+license: MIT
+repository-code: https://github.com/AdamsMP92/NuMagSANS
+url: https://adamsmp92.github.io/NuMagSANS/
+abstract: >-
+  NuMagSANS computes nuclear and magnetic small-angle neutron scattering
+  cross sections and correlation functions from spatially resolved nuclear
+  scattering-length density and magnetization. The software supports
+  atomistic and micromagnetic models and includes CUDA and CPU backends.
+keywords:
+  - small-angle neutron scattering
+  - magnetic neutron scattering
+  - micromagnetics
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.18824363
+    description: Concept DOI covering all archived versions of NuMagSANS.
+references:
+  - type: article
+    title: >-
+      NuMagSANS: a GPU-accelerated open-source software package for the generic
+      computation of nuclear and magnetic small-angle neutron scattering
+      observables of complex systems
+    authors:
+      - family-names: Adams
+        given-names: Michael P.
+        orcid: https://orcid.org/0000-0001-9269-8087
+      - family-names: Michels
+        given-names: Andreas
+        orcid: https://orcid.org/0000-0002-2786-295X
+    journal: Journal of Applied Crystallography
+    year: 2026
+    volume: 59
+    issue: 3
+    start: 943
+    end: 959
+    doi: 10.1107/S160057672600258X
