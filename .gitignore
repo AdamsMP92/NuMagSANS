@@ -5,11 +5,16 @@
 .coverage
 htmlcov/
 .vscode/
+/.pixi/
+/docs/_build/
+/docs/api/
+/docs/doxygen/
 *.egg-info/
 __pycache__/
 **/__pycache__/
 *.py[cod]
 *$py.class
 Playground_*/
+/AtomisticMaghemiteNanoparticleStudy/
 tutorials/*/VectorFieldSurvey/
 tutorials/tutorial_5/LongitudinalHelixSweep_R20/

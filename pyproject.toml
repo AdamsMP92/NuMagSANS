@@ -29,6 +29,40 @@ tutorials = [
     "pyvista",
 ]
 
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+[tool.pixi.pypi-dependencies]
+numagsans = { path = ".", editable = true }
+
+[tool.pixi.feature.python.dependencies]
+python = "3.12.*"
+
+[tool.pixi.feature.dev.tasks]
+test = "python -m pytest"
+
+[tool.pixi.feature.docs.dependencies]
+doxygen = "*"
+
+[tool.pixi.feature.docs.pypi-dependencies]
+breathe = "*"
+exhale = "*"
+myst-parser = "*"
+pydata-sphinx-theme = "*"
+sphinx = "*"
+sphinx-copybutton = "*"
+sphinx-design = "*"
+
+[tool.pixi.feature.docs.tasks]
+docs = { cmd = "doxygen Doxyfile && sphinx-build -b html . _build/html", cwd = "docs" }
+
+[tool.pixi.environments]
+default = { features = ["python"], solve-group = "numagsans" }
+dev = { features = ["python", "dev"], solve-group = "numagsans" }
+tutorials = { features = ["python", "tutorials"], solve-group = "numagsans" }
+docs = { features = ["python", "docs"], no-default-feature = true }
+
 [tool.setuptools.packages.find]
 where = ["."]
 

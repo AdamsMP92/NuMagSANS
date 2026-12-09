@@ -1,3 +1,5 @@
+from itertools import product
+
 import numpy as np
 
 from .CrystalBase import crystal_base
@@ -74,6 +76,122 @@ def sc_sphere_crystal(a, R, atomtype):
     )
 
     return crystal
+
+
+def _sample_spherical_lattice(a, radius, atomtype):
+    """Select lattice positions inside the sampling sphere using array coordinates."""
+    base = crystal_base(0.0, 0.0, 0.0, atomtype)
+    half_width = int(np.ceil(radius / a))
+    coordinates = a * np.arange(-half_width, half_width + 1, dtype=float)
+    squared = coordinates**2
+    n1, n2, n3 = np.nonzero(squared[:, None, None] + squared[None, :, None] + squared[None, None, :] <= radius**2)
+    u1, u2, u3 = np.eye(3)
+    return {
+        **crystal_base(coordinates[n1], coordinates[n2], coordinates[n3], base["atomtype"]),
+        "base_atom_index": np.zeros_like(n1),
+        "n1": n1,
+        "n2": n2,
+        "n3": n3,
+        "crystal_base": base,
+        "a1": float(a),
+        "a2": float(a),
+        "a3": float(a),
+        "N1": coordinates.size,
+        "N2": coordinates.size,
+        "N3": coordinates.size,
+        "u1": u1,
+        "u2": u2,
+        "u3": u3,
+    }
+
+
+def _schematic_interior_mask(x, y, z, inner_radius, geometry):
+    """Select sites in a synthetic cluster helix or an equal-volume ellipsoid."""
+    cluster_count = 20
+    cluster_radius = 0.08 * inner_radius
+    if geometry == "ellipsoid":
+        aspect_ratio = 1.6
+        equatorial_radius = cluster_radius * np.cbrt(cluster_count / aspect_ratio)
+        return x**2 + y**2 + (z / aspect_ratio) ** 2 <= equatorial_radius**2
+
+    turns = 2
+    helix_radius = 0.35 * inner_radius
+    half_height = 0.55 * inner_radius
+    fraction = (np.arange(cluster_count) + 0.5) / cluster_count
+    angle = 2 * np.pi * turns * fraction
+    centers = zip(helix_radius * np.cos(angle), helix_radius * np.sin(angle), half_height * (2 * fraction - 1))
+
+    mask = np.zeros(x.size, dtype=bool)
+    for cx, cy, cz in centers:
+        mask |= (x - cx) ** 2 + (y - cy) ** 2 + (z - cz) ** 2 <= cluster_radius**2
+    return mask
+
+
+def sc_spherical_shell_crystal(
+    a, R, thickness, atomtype, *, spike_atomtype=None, interior="empty", interior_atomtype="interior"
+):
+    """Cut a spherical shell from a simple cubic lattice.
+
+    ``R`` is the outer radius, ``thickness`` is the radial thickness, and
+    ``a`` is the lattice spacing in the same units. Supply ``spike_atomtype``
+    to add schematic radial projections. Choose ``interior="helix"`` or
+    ``interior="ellipsoid"`` to add sites labeled with ``interior_atomtype``.
+    """
+    if not np.isfinite(a) or a <= 0:
+        raise ValueError("a must be finite and > 0.")
+    if not np.isfinite(R) or R <= 0:
+        raise ValueError("R must be finite and > 0.")
+    if not 0 < thickness < R:
+        raise ValueError("thickness must be > 0 and smaller than R.")
+    if interior not in ("empty", "helix", "ellipsoid"):
+        raise ValueError("interior must be 'empty', 'helix', or 'ellipsoid'.")
+
+    # These rounded caps and stems are geometric display primitives.
+    cap_center = 1.22 * R
+    cap_radius = 0.12 * R
+    sample_radius = R if spike_atomtype is None else cap_center + cap_radius
+    crystal = _sample_spherical_lattice(a, sample_radius, atomtype)
+    x, y, z = (crystal[axis] for axis in ("x", "y", "z"))
+    radius_squared = x**2 + y**2 + z**2
+    inner_radius = R - thickness
+    keep = (inner_radius**2 <= radius_squared) & (radius_squared <= R**2)
+    if not keep.any():
+        raise ValueError("The shell contains no lattice points. Decrease a or increase thickness.")
+
+    if spike_atomtype is not None:
+        axes = np.eye(3)
+        diagonals = np.asarray(list(product((-1, 1), repeat=3))) / np.sqrt(3)
+        directions = np.vstack((axes, -axes, diagonals))
+        spike_mask = np.zeros_like(keep)
+        stem_start = R - thickness / 2
+        stem_radius_squared = (0.075 * R) ** 2
+        for dx, dy, dz in directions:
+            axial = dx * x + dy * y + dz * z
+            transverse_squared = radius_squared - axial**2
+            stem = (stem_start <= axial) & (axial <= cap_center) & (transverse_squared <= stem_radius_squared)
+            cap = transverse_squared + (axial - cap_center) ** 2 <= cap_radius**2
+            spike_mask |= stem | cap
+
+        if not (spike_mask & ~keep).any():
+            raise ValueError("The projections contain no exterior lattice points. Decrease a.")
+        crystal["atomtype"] = np.where(spike_mask, spike_atomtype, crystal["atomtype"])
+        keep |= spike_mask
+
+    if interior != "empty":
+        cavity = radius_squared < inner_radius**2
+        interior_mask = np.zeros_like(keep)
+        interior_mask[cavity] = _schematic_interior_mask(x[cavity], y[cavity], z[cavity], inner_radius, interior)
+        if not interior_mask.any():
+            raise ValueError("The interior contains no lattice points. Decrease a.")
+        crystal["atomtype"] = np.where(interior_mask, interior_atomtype, crystal["atomtype"])
+        keep |= interior_mask
+
+    return implicit_crystal_operator(
+        crystal,
+        "np.where(keep, 0, 1)",
+        {"keep": keep},
+        inplace=True,
+    )
 
 
 def sc_cylinder_crystal(a, R, h, atomtype):
@@ -159,7 +277,7 @@ def sc_cylinder_crystal(a, R, h, atomtype):
     return crystal
 
 
-def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O):
+def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O, *, b_vacancy_fraction=0.0, vacancy_seed=None):
     """Create a spherical cut from a cubic spinel lattice.
 
     Space group: Fd-3m (No. 227), origin choice 2.
@@ -183,6 +301,11 @@ def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O):
         Atom type label for octahedral sites.
     atomtype_O : object
         Atom type label for oxygen sites.
+    b_vacancy_fraction : float, optional
+        Fraction of octahedral cation sites to remove from the spherical cut.
+        The requested vacancy count is rounded to the nearest integer.
+    vacancy_seed : int, optional
+        Random seed for selecting the B vacancies.
 
     Returns
     -------
@@ -190,6 +313,9 @@ def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O):
         Crystal dictionary containing positions, atom types,
         base mapping arrays, and lattice metadata.
     """
+    if not 0.0 <= b_vacancy_fraction <= 1.0:
+        raise ValueError("b_vacancy_fraction must lie between 0 and 1.")
+
     # Cubic lattice directions.
     u1 = [1, 0, 0]
     u2 = [0, 1, 0]
@@ -254,7 +380,7 @@ def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O):
     )
 
     # Assign atom type labels.
-    atomtypes = [atomtype_A] * 8 + [atomtype_B] * 16 + [atomtype_O] * 32
+    atomtypes = [atomtype_A] * len(positions_A) + [atomtype_B] * len(positions_B) + [atomtype_O] * len(positions_O)
 
     # Build the crystal base.
     base = crystal_base(
@@ -291,11 +417,22 @@ def spinel_sphere_crystal(a, R, u, atomtype_A, atomtype_B, atomtype_O):
         {"R": R},
     )
 
+    if b_vacancy_fraction:
+        base_indices = crystal["base_atom_index"]
+        b_start = len(positions_A)
+        b_sites = np.flatnonzero((base_indices >= b_start) & (base_indices < b_start + len(positions_B)))
+        count = round(b_vacancy_fraction * b_sites.size)
+        vacant = np.random.default_rng(vacancy_seed).choice(b_sites, size=count, replace=False)
+        keep = np.ones(base_indices.shape, dtype=bool)
+        keep[vacant] = False
+        crystal = implicit_crystal_operator(crystal, "np.where(keep, 0, 1)", {"keep": keep}, inplace=True)
+
     return crystal
 
 
 CRYSTAL_TEMPLATE_REGISTRY = {
     "sc_sphere_crystal": sc_sphere_crystal,
+    "sc_spherical_shell_crystal": sc_spherical_shell_crystal,
     "sc_cylinder_crystal": sc_cylinder_crystal,
     "spinel_sphere_crystal": spinel_sphere_crystal,
 }
