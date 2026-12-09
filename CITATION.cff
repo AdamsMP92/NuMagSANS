@@ -21,11 +21,16 @@ keywords:
   - small-angle neutron scattering
   - magnetic neutron scattering
   - micromagnetics
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.18824363
-    description: Concept DOI covering all archived versions of NuMagSANS.
 references:
+  - type: software
+    title: NuMagSANS
+    authors:
+      - family-names: Adams
+        given-names: Michael Philipp
+        orcid: https://orcid.org/0000-0001-9269-8087
+    version: v1.0.0
+    doi: 10.5281/zenodo.18824364
+    scope: Archived version used in the associated journal article.
   - type: article
     title: >-
       NuMagSANS: a GPU-accelerated open-source software package for the generic
