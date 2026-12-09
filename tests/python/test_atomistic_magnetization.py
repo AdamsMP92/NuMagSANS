@@ -7,6 +7,7 @@ import numpy as np
 
 from NuMagSANS.SystemDesigner.AssemblyBase_Magnetization_Setter import write_atomistic_magnetization_data
 from NuMagSANS.SystemDesigner.CrystalDesigner.CrystalTemplates import spinel_sphere_crystal
+from NuMagSANS.SystemDesigner.Workflows import write_spinel_atomistic_system
 
 
 class AtomisticMagnetizationTests(unittest.TestCase):
@@ -15,6 +16,7 @@ class AtomisticMagnetizationTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.local_objects = self.root / "RealSpaceData" / "Local_Objects"
+        self.mag_dir = self.local_objects.parent / "LocalMagData"
 
     def write_object(self, object_id, positions, label_rows):
         object_dir = self.local_objects / f"Object_{object_id}"
@@ -74,3 +76,73 @@ class AtomisticMagnetizationTests(unittest.TestCase):
         self.assertEqual(len(removed), round(len(b_sites) / 6))
         self.assertTrue(removed <= b_sites)
         self.assertEqual(sites(diluted), sites(repeated))
+
+    def write_spinel_system(self, **overrides):
+        parameters = {
+            "R_mean": 1.5,
+            "a": 0.835,
+            "u": 0.25,
+            "moments_by_atomtype": {
+                "Fe_A": {"magnitude": 5.0, "theta": np.pi},
+                "Fe_B": {"magnitude": 5.0},
+                "O": {"magnitude": 0.0},
+            },
+        }
+        return write_spinel_atomistic_system(self.root, **(parameters | overrides))
+
+    def test_spinel_rerun_with_fewer_objects_preserves_existing_outputs(self):
+        self.write_spinel_system(n_objects=2)
+        original = {path: path.read_bytes() for path in self.root.rglob("*.csv")}
+
+        with self.assertRaisesRegex(FileExistsError, "Local_Objects"):
+            self.write_spinel_system(n_objects=1, R_mean=1.0)
+
+        self.assertEqual({path: path.read_bytes() for path in self.root.rglob("*.csv")}, original)
+
+    def test_preexisting_magnetic_data_prevents_new_geometry(self):
+        existing_file = self.mag_dir / "Object_1" / "m_1.csv"
+        existing_file.parent.mkdir(parents=True)
+        existing_file.write_text("0 0 0 0 0 1\n")
+
+        with self.assertRaisesRegex(FileExistsError, "LocalMagData"):
+            self.write_spinel_system()
+
+        self.assertFalse(self.local_objects.exists())
+        self.assertEqual(existing_file.read_text(), "0 0 0 0 0 1\n")
+
+    def test_failed_spinel_generation_can_be_retried_in_the_same_directory(self):
+        struct_data = self.local_objects.parent / "StructData.csv"
+        struct_data.parent.mkdir(parents=True)
+        struct_data.write_text("0 0 0\n")
+
+        with self.assertRaisesRegex(ValueError, "Fe_B.*magnitude"):
+            self.write_spinel_system(moments_by_atomtype={"Fe_A": {"magnitude": 5.0}})
+
+        self.assertFalse(self.local_objects.exists())
+        self.assertFalse(self.mag_dir.exists())
+        summary = self.write_spinel_system()
+
+        self.assertEqual(Path(summary["object_summary"]["objects_dir"]), self.local_objects)
+        self.assertEqual(Path(summary["magnetization_summary"]["mag_dir"]), self.mag_dir)
+        self.assertTrue((self.local_objects / "Object_1" / "pos.csv").is_file())
+        self.assertTrue((self.mag_dir / "Object_1" / "m_1.csv").is_file())
+        self.assertEqual(struct_data.read_text(), "0 0 0\n")
+
+    def test_spinel_publish_preserves_data_appearing_during_generation(self):
+        existing_file = self.mag_dir / "Object_1" / "m_1.csv"
+
+        def reserve_magnetic_output(_x, _y, _z):
+            existing_file.parent.mkdir(parents=True)
+            existing_file.write_text("0 0 0 0 0 1\n")
+            return 5.0
+
+        rules = {
+            "Fe_A": {"magnitude": 5.0},
+            "Fe_B": {"magnitude": reserve_magnetic_output},
+            "O": {"magnitude": 0.0},
+        }
+        with self.assertRaises(OSError):
+            self.write_spinel_system(moments_by_atomtype=rules)
+
+        self.assertFalse(self.local_objects.exists())
+        self.assertEqual(existing_file.read_text(), "0 0 0 0 0 1\n")
